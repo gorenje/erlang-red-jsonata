@@ -1,4 +1,4 @@
-FROM erlang:27.3.0.0
+FROM erlang:29.1.2
 
 ## this is required for erlexec
 ENV SHELL=/bin/bash
