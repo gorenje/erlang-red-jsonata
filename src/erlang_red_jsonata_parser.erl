@@ -184,7 +184,8 @@ convert_string_concat([], Acc) ->
 convert_string_concat([{name,_LineNo, V}|T], Acc) ->
     convert_string_concat(T, io_lib:format("~s ++ any_to_list(~s)", [Acc, V]));
 convert_string_concat([{int,_LineNo, V}|T], Acc) ->
-    convert_string_concat(T, io_lib:format("~s ++ \"~s\"", [Acc, integer_to_list(V)]));
+    convert_string_concat(T, io_lib:format("~s ++ \"~s\"",
+                                           [Acc, integer_to_list(V)]));
 convert_string_concat([{float,_LineNo, V}|T], Acc) ->
     convert_string_concat(T, io_lib:format("~s ++ \"~s\"",
                                            [Acc, float_to_list(V, [short])]));
@@ -453,11 +454,13 @@ wrap_with_func([], Acc) ->
 wrap_with_func([V|T], Acc) ->
     wrap_with_func(T, io_lib:format("~s, ~s", [Acc, V])).
 
--file("/usr/local/lib/erlang/lib/parsetools-2.6/include/yeccpre.hrl", 0).
+-file("/usr/local/lib/erlang/lib/parsetools-2.8/include/yeccpre.hrl", 0).
 %%
 %% %CopyrightBegin%
 %%
-%% Copyright Ericsson AB 1996-2024. All Rights Reserved.
+%% SPDX-License-Identifier: Apache-2.0
+%%
+%% Copyright Ericsson AB 1996-2025. All Rights Reserved.
 %%
 %% Licensed under the Apache License, Version 2.0 (the "License");
 %% you may not use this file except in compliance with the License.
@@ -641,7 +644,7 @@ yecctoken2string1(Other) ->
 
 
 
--file("/code/src/erlang_red_jsonata_parser.erl", 644).
+-file("/code/src/erlang_red_jsonata_parser.erl", 647).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
 -compile({nowarn_unused_function,  yeccpars2/7}).
@@ -4622,4 +4625,4 @@ yeccpars2_155_(__Stack0) ->
   end | __Stack].
 
 
--file("/code/src/erlang_red_jsonata_parser.yrl", 690).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 691).

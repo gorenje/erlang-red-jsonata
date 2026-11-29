@@ -1002,7 +1002,15 @@ string_concat_test() ->
             "\"hello\" & \" \" & $$.payload",
             Msg
         )
-    ).
+      ),
+    ?assertEqual(
+        {ok, "{\"d\":\"d\"}ddd"},
+        erlang_red_jsonata:execute(
+            "$$.payload & \"ddd\"",
+            #{<<"payload">> => #{ <<"d">> => <<"d">> }}
+        )
+      ).
+
 
 %% erlfmt:ignore strings are mismanaged by erlfmt
 map_test() ->
@@ -1211,6 +1219,13 @@ tostring_from_anything_test() ->
         erlang_red_jsonata:execute(
             "$toString($$.payload & \"eee\" & \"fff\")",
             #{<<"payload">> => "ddd"}
+        )
+    ),
+    ?assertEqual(
+        {ok, <<"{\"d\":\"d\"}">>},
+        erlang_red_jsonata:execute(
+            "$toString($$.payload)",
+            #{<<"payload">> => #{<<"d">> => <<"d">>}}
         )
     ),
     ?assertEqual(

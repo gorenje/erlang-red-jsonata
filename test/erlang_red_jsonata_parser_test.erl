@@ -553,6 +553,14 @@ foreach_parser_test_() ->
         end."
       },
       {
+        concat_hash_with_string,
+        "$$.payload & \"ddd\"",
+        "fun (Msg) ->
+              any_to_list(maps:get(<<\"payload\">>, Msg)) ++ \"ddd\"
+         end."
+      },
+
+      {
         function_is_legal_attribute_name,
         "$$.function",
         "fun (Msg) ->

@@ -150,6 +150,7 @@ handle_local_function(jsonata_not, []) ->
 handle_local_function(jsonata_not, [Arg]) ->
     not to_bool(Arg);
 %%
+%% --> any_to_list
 handle_local_function(any_to_list, [Arg]) when is_float(Arg) ->
     float_to_list(Arg, [short]);
 handle_local_function(any_to_list, [Arg]) when is_integer(Arg) ->
@@ -158,6 +159,8 @@ handle_local_function(any_to_list, [Arg]) when is_binary(Arg) ->
     binary_to_list(Arg);
 handle_local_function(any_to_list, [Arg]) when is_atom(Arg) ->
     atom_to_list(Arg);
+handle_local_function(any_to_list, [Arg]) when is_map(Arg) ->
+    binary_to_list(list_to_binary(json:encode(Arg)));
 handle_local_function(any_to_list, [Arg]) ->
     Arg;
 %%
@@ -222,6 +225,8 @@ handle_local_function(jsonata_to_string, [Arg]) when is_integer(Arg) ->
     integer_to_binary(Arg);
 handle_local_function(jsonata_to_string, [Arg]) when is_float(Arg) ->
     list_to_binary(float_to_list(Arg, [short]));
+handle_local_function(jsonata_to_string, [Arg]) when is_map(Arg) ->
+    list_to_binary(lists:flatten(json:encode(Arg)));
 handle_local_function(jsonata_to_string, [Arg]) ->
     list_to_binary(io_lib:format("~p", [Arg]));
 handle_local_function(jsonata_to_string, Arg) when is_list(Arg) ->
@@ -447,6 +452,11 @@ any_to_binary(V) when is_list(V) ->
 any_to_binary(V) ->
     V.
 
+%%
+%% BEWARE:
+%%   Not to be confused with the function of the same name that is used in
+%%   evaluating JSONata stanzas, that function is defined above under
+%%   handle_local_functions(...)
 any_to_list(V) when is_binary(V) ->
     binary_to_list(V);
 any_to_list(V) when is_atom(V) ->

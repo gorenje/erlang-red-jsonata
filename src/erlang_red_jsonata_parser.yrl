@@ -419,7 +419,8 @@ convert_string_concat([], Acc) ->
 convert_string_concat([{name,_LineNo, V}|T], Acc) ->
     convert_string_concat(T, io_lib:format("~s ++ any_to_list(~s)", [Acc, V]));
 convert_string_concat([{int,_LineNo, V}|T], Acc) ->
-    convert_string_concat(T, io_lib:format("~s ++ \"~s\"", [Acc, integer_to_list(V)]));
+    convert_string_concat(T, io_lib:format("~s ++ \"~s\"",
+                                           [Acc, integer_to_list(V)]));
 convert_string_concat([{float,_LineNo, V}|T], Acc) ->
     convert_string_concat(T, io_lib:format("~s ++ \"~s\"",
                                            [Acc, float_to_list(V, [short])]));
