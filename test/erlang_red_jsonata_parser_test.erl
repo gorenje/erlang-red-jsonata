@@ -589,6 +589,20 @@ foreach_parser_test_() ->
             lists:map(fun(V) -> maps:get(<<\"_msgid\">>, V) end,
                       maps:get(<<\"payload\">>, Msg))
         end."
+      },
+      {
+        hash_with_string_concat,
+        "{\"Key\": msg.para & \"/string/path\" & msg.branch }",
+        "fun (Msg) ->
+                #{ <<\"Key\">> =>
+               any_to_hashvalue(any_to_list(maps:get(<<\"para\">>, Msg)) ++
+              \"/string/path\" ++ any_to_list(maps:get(<<\"branch\">>, Msg))) }
+         end."
+      },
+      {
+        escapes_in_string_concat,
+          "\"cd \" & $flowContext(\"gitbasedir\") & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" & $$.branch ",
+          "fun (Msg) -> \"cd \" ++ any_to_list(unsupported_flowContext(\"gitbasedir\")) ++ \"/\" ++ any_to_list(maps:get(<<\"repo\">>, Msg)) ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ any_to_list(maps:get(<<\"branch\">>, Msg)) end."
       }
       %% {
       %%   map_with_function_and_underscore_variable_names_as_list_indicies,

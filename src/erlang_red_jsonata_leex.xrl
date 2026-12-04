@@ -181,6 +181,10 @@ in    : {token, {op_in,         TokenLine}}.
 %% function to define a user defined function
 function      : {token, {funct_def, TokenLine}}.
 
+%% this comes from https://github.com/jchris/erlang-json-eep-parser and
+%% handles multiple escaped strings.
+"[^"\\]*(\\.[^"\\]*)*"  : {token, {string, TokenLine, TokenChars}}.
+
 {NAME}        : {token, {name, TokenLine, TokenChars}}.
 {WHITESPACE}+ : skip_token.
 {INPUT}       : {token, {msg_obj, TokenLine}}.

@@ -1834,3 +1834,16 @@ keys_of_list_of_maps_test() ->
             }
         )
     ).
+
+complicated_string_concat_test() ->
+    ?assertEqual(
+        {ok, "cd base/repo && echo \"commit,author,author_email,date,epoch,message\" ; git log --pretty=format:%H,\\\"%an\\\",\\\"%ae\\\",\\\"%aD\\\",%at,\\\"%s\\\" refs/heads/branch"},
+        erlang_red_jsonata:execute(
+            "\"cd \" & $$.gitbasedir & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" & $$.branch ",
+            #{
+              <<"repo">> => "repo",
+              <<"gitbasedir">> => "base",
+              <<"branch">> => "branch"
+            }
+        )
+    ).
