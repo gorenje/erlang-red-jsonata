@@ -37,56 +37,54 @@ join_operator_test() ->
     ?assertEqual(
         {ok, <<"12">>},
         erlang_red_jsonata:execute(
-          "$join($$.payload)",
-          #{ <<"payload">> => [<<"1">>,"2"]}
+            "$join($$.payload)",
+            #{<<"payload">> => [<<"1">>, "2"]}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"1,2">>},
         erlang_red_jsonata:execute(
-          "$join($$.payload, \",\")",
-          #{ <<"payload">> => [<<"1">>,"2"]}
+            "$join($$.payload, \",\")",
+            #{<<"payload">> => [<<"1">>, "2"]}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"1,2">>},
         erlang_red_jsonata:execute(
-          "$join([\"1\",\"2\"], \",\")",
-          #{}
+            "$join([\"1\",\"2\"], \",\")",
+            #{}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"1,2,3,4,5">>},
         erlang_red_jsonata:execute(
-          "$join($erl(\"[1,2,3,4,5]\"), \",\")",
-          #{}
+            "$join($erl(\"[1,2,3,4,5]\"), \",\")",
+            #{}
         )
-      ).
-
+    ).
 
 erlang_operator_for_pure_erlang_stanzas_test() ->
     ?assertEqual(
-        {ok, {stop,normal}},
+        {ok, {stop, normal}},
         erlang_red_jsonata:execute(
-          "$erl(\"{ stop, normal}\")",
-          #{}
+            "$erl(\"{ stop, normal}\")",
+            #{}
         )
-      ),
+    ),
     ?assertEqual(
-        {ok, [1,2,3|d]},
+        {ok, [1, 2, 3 | d]},
         erlang_red_jsonata:execute(
-          "$erl(\"[1,2,3|d]\")",
-          #{}
+            "$erl(\"[1,2,3|d]\")",
+            #{}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, [<<"d">>, <<"e">>]},
         erlang_red_jsonata:execute(
-          "$keys($erl(\"#{ d => 1, e => 3 }\"))",
-          #{}
+            "$keys($erl(\"#{ d => 1, e => 3 }\"))",
+            #{}
         )
-      ).
-
+    ).
 
 hashmap_use_binary_test() ->
     ?assertEqual(
@@ -104,90 +102,90 @@ hashmap_use_binary_test() ->
 what_is_null_test() ->
     ?assertEqual(
         {ok, null},
-       erlang_red_jsonata:execute(
-         "null",
-         #{}
+        erlang_red_jsonata:execute(
+            "null",
+            #{}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, false},
-       erlang_red_jsonata:execute(
-         "false",
-         #{}
+        erlang_red_jsonata:execute(
+            "false",
+            #{}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, true},
-       erlang_red_jsonata:execute(
-         "true",
-         #{}
+        erlang_red_jsonata:execute(
+            "true",
+            #{}
         )
-      ).
+    ).
 
 type_operator_test() ->
     ?assertEqual(
         {ok, <<"function">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => fun(V) -> V end}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => fun(V) -> V end}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"number">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => 1}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => 1}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"number">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => 1.1}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => 1.1}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"string">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => <<1,2,3,4>>}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => <<1, 2, 3, 4>>}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"boolean">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => true}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => true}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"boolean">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => false}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => false}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"null">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => null}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => null}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"array">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => [1,2,3,4]}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => [1, 2, 3, 4]}
         )
-      ),
+    ),
     ?assertEqual(
         {ok, <<"array">>},
-       erlang_red_jsonata:execute(
-         "$type($$.payload)",
-         #{ <<"payload">> => [1,2,3,4]}
+        erlang_red_jsonata:execute(
+            "$type($$.payload)",
+            #{<<"payload">> => [1, 2, 3, 4]}
         )
-      ).
+    ).
 single_function_defintion_test() ->
     ?assertEqual(
         true,
@@ -1002,15 +1000,14 @@ string_concat_test() ->
             "\"hello\" & \" \" & $$.payload",
             Msg
         )
-      ),
+    ),
     ?assertEqual(
         {ok, "{\"d\":\"d\"}ddd"},
         erlang_red_jsonata:execute(
             "$$.payload & \"ddd\"",
-            #{<<"payload">> => #{ <<"d">> => <<"d">> }}
+            #{<<"payload">> => #{<<"d">> => <<"d">>}}
         )
-      ).
-
+    ).
 
 %% erlfmt:ignore strings are mismanaged by erlfmt
 map_test() ->
@@ -1403,6 +1400,20 @@ function_map_with_funct_test() ->
                     #{<<"col">> => 1},
                     #{<<"col">> => 2},
                     #{<<"col">> => 3}
+                ]
+            }
+        )
+    ),
+    %% ensure that underscore doesn't affect the result.
+    ?assertEqual(
+        {ok, [3, 2, 1]},
+        erlang_red_jsonata:execute(
+            "$map($$.payload, function ($v) { $v._msgid } )",
+            #{
+                <<"payload">> => [
+                    #{<<"_msgid">> => 3},
+                    #{<<"_msgid">> => 2},
+                    #{<<"_msgid">> => 1}
                 ]
             }
         )
