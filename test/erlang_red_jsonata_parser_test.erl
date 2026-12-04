@@ -559,14 +559,46 @@ foreach_parser_test_() ->
               any_to_list(maps:get(<<\"payload\">>, Msg)) ++ \"ddd\"
          end."
       },
-
       {
         function_is_legal_attribute_name,
         "$$.function",
         "fun (Msg) ->
             maps:get(<<\"function\">>, Msg)
         end."
+      },
+      {
+        map_with_function_and_underscore_variable_name_as_list,
+        "$map($$.payload, function($v) { $v[\"_msgid\"] })",
+        "fun (Msg) ->
+            lists:map(fun(V) -> maps:get(\"_msgid\", V) end,
+                      maps:get(<<\"payload\">>, Msg))
+        end."
+      },
+      {
+        map_with_function_and_underscore_variable_name_as_atom,
+        "$map($$.payload, function($v) { $v['_msgid'] })",
+        "fun (Msg) ->
+            lists:map(fun(V) -> maps:get('_msgid', V) end,
+                      maps:get(<<\"payload\">>, Msg))
+        end."
+      },
+      {
+        map_with_function_and_underscore_variable_name_as_binary,
+        "$map($$.payload, function($v) { $v._msgid })",
+        "fun (Msg) ->
+            lists:map(fun(V) -> maps:get(<<\"_msgid\">>, V) end,
+                      maps:get(<<\"payload\">>, Msg))
+        end."
       }
+      %% {
+      %%   map_with_function_and_underscore_variable_names_as_list_indicies,
+      %%   "$map($$.payload, function($v) { $v['_msgid'][2]['d'] })",
+      %%   "fun (Msg) ->
+      %%       lists:map(fun(V) -> maps:get(<<\"_msgid\">>, V) end,
+      %%                 maps:get(<<\"payload\">>, Msg))
+      %%   end."
+      %% }
+
      ],
 
     TestList = [{

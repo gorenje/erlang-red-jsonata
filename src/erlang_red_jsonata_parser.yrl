@@ -191,6 +191,8 @@ expr -> float : '$1'.
 expr -> name : '$1'.
 expr -> dollar name : '$2'.
 expr -> dollar name dot_names : {var_ref, '$2', '$3'}.
+expr -> dollar name '[' sqstring  ']' : {dont_quote_key, '$2', '$4'}.
+expr -> dollar name '[' string  ']' : {dont_quote_key, '$2', '$4'}.
 expr -> function_call : '$1'.
 expr -> function_call dot_names : to_map_get('$2', '$1').
 expr -> funct_call_with_array : '$1'.
@@ -472,6 +474,11 @@ inline_function_definition([Var], {var_ref, {name, _LineNum, Var}, DotNames}) ->
                                  [to_map_get(DotNames, "V")]));
 inline_function_definition([Var], {name, _LineNum, Var}) ->
     list_to_binary("fun(V) -> V end");
+inline_function_definition(
+    [Var], {dont_quote_key, {name, _LineNum, Var}, {Tpe, LineNum, KeyName}}
+) when Tpe =:= sqstring; Tpe =:= string ->
+    Args = to_map_get([{dontquote, LineNum, KeyName}], "V"),
+    list_to_binary(io_lib:format("fun(V) -> ~s end", [Args]));
 inline_function_definition(_Args, _Expr) ->
     %%io:format( "Function definition was: [~p] / [~p]~n", [Args, Expr]),
     unsupported_funct_def.

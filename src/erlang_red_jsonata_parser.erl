@@ -13,7 +13,7 @@
 -module(erlang_red_jsonata_parser).
 -file("/code/src/erlang_red_jsonata_parser.erl", 14).
 -export([parse/1, parse_and_scan/1, format_error/1]).
--file("/code/src/erlang_red_jsonata_parser.yrl", 251).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 253).
 
 convert_to_negative(Str) ->
     io_lib:format("-~s", [Str]).
@@ -237,6 +237,11 @@ inline_function_definition([Var], {var_ref, {name, _LineNum, Var}, DotNames}) ->
                                  [to_map_get(DotNames, "V")]));
 inline_function_definition([Var], {name, _LineNum, Var}) ->
     list_to_binary("fun(V) -> V end");
+inline_function_definition(
+    [Var], {dont_quote_key, {name, _LineNum, Var}, {Tpe, LineNum, KeyName}}
+) when Tpe =:= sqstring; Tpe =:= string ->
+    Args = to_map_get([{dontquote, LineNum, KeyName}], "V"),
+    list_to_binary(io_lib:format("fun(V) -> ~s end", [Args]));
 inline_function_definition(_Args, _Expr) ->
     %%io:format( "Function definition was: [~p] / [~p]~n", [Args, Expr]),
     unsupported_funct_def.
@@ -644,7 +649,7 @@ yecctoken2string1(Other) ->
 
 
 
--file("/code/src/erlang_red_jsonata_parser.erl", 647).
+-file("/code/src/erlang_red_jsonata_parser.erl", 652).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
 -compile({nowarn_unused_function,  yeccpars2/7}).
@@ -856,28 +861,28 @@ yeccpars2(102=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_102(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(103=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_103(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(104=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_104(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(105=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_105(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(104=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_104(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(105=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_105(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(106=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_106(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(107=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_107(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(108=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_108(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(109=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_109(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(110=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_110(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(109=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_109(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(110=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_110(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(111=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_111(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(112=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_112(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(112=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_112(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(113=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_113(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(114=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_114(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(114=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_114(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(115=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_115(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(116=S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -886,18 +891,18 @@ yeccpars2(116=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_117(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(118=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_118(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(119=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_119(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(120=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_120(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(121=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_121(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(119=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_119(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(120=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_120(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(121=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_121(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(122=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_122(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(123=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_123(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(124=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_124(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(123=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_123(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(124=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_124(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(125=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_125(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(126=S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -920,46 +925,56 @@ yeccpars2(119=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_134(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(135=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_135(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(136=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_136(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(136=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_136(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(137=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_137(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(138=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_42(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(138=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_138(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(139=S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %%  yeccpars2_139(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(140=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_140(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(140=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_140(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(141=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_141(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(142=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_73(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(143=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_143(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(144=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_144(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(145=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_145(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(146=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_15(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(142=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_142(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(143=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_42(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(144=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_144(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(145=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_145(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(146=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_146(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(147=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_147(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(148=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_148(S, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_73(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(148=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_148(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(149=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_149(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(150=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_150(S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccpars2(151=S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_151(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(152=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_152(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(153=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_153(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(150=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_150(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(151=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_15(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(152=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_152(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(153=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_153(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(154=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_154(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(155=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_155(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(156=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_156(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(157=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_157(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(158=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_158(S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccpars2(159=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_0(S, Cat, Ss, Stack, T, Ts, Tzr);
-%% yeccpars2(155=S, Cat, Ss, Stack, T, Ts, Tzr) ->
-%%  yeccpars2_155(S, Cat, Ss, Stack, T, Ts, Tzr);
+%% yeccpars2(160=S, Cat, Ss, Stack, T, Ts, Tzr) ->
+%%  yeccpars2_160(S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccpars2(Other, _, _, _, _, _, _) ->
  erlang:error({yecc_bug,"1.4",{missing_state_in_action_table, Other}}).
 
@@ -1010,7 +1025,7 @@ yeccpars2_1(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 -dialyzer({nowarn_function, yeccpars2_2/7}).
 -compile({nowarn_unused_function,  yeccpars2_2/7}).
 yeccpars2_2(S, ';', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 154, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 159, Ss, Stack, T, Ts, Tzr);
 yeccpars2_2(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_2_(Stack),
  yeccgoto_statements(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
@@ -1031,15 +1046,15 @@ yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 -dialyzer({nowarn_function, yeccpars2_5/7}).
 -compile({nowarn_unused_function,  yeccpars2_5/7}).
 yeccpars2_5(S, '%', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 147, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 152, Ss, Stack, T, Ts, Tzr);
 yeccpars2_5(S, '*', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 148, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 153, Ss, Stack, T, Ts, Tzr);
 yeccpars2_5(S, '+', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 149, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 154, Ss, Stack, T, Ts, Tzr);
 yeccpars2_5(S, '-', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 150, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 155, Ss, Stack, T, Ts, Tzr);
 yeccpars2_5(S, '/', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 151, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 156, Ss, Stack, T, Ts, Tzr);
 yeccpars2_5(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
@@ -1054,7 +1069,7 @@ yeccpars2_6(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 -dialyzer({nowarn_function, yeccpars2_7/7}).
 -compile({nowarn_unused_function,  yeccpars2_7/7}).
 yeccpars2_7(S, '(', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 142, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 147, Ss, Stack, T, Ts, Tzr);
 yeccpars2_7(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_7_(Stack),
  yeccgoto_statements(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
@@ -1064,7 +1079,7 @@ yeccpars2_7(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_8(S, '.', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 50, Ss, Stack, T, Ts, Tzr);
 yeccpars2_8(S, '[', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 136, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 141, Ss, Stack, T, Ts, Tzr);
 yeccpars2_8(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_8_(Stack),
  yeccgoto_expr(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
@@ -1157,7 +1172,7 @@ yeccpars2_14(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_15(S, '(', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 15, Ss, Stack, T, Ts, Tzr);
 yeccpars2_15(S, 'int', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 118, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 123, Ss, Stack, T, Ts, Tzr);
 yeccpars2_15(S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_cont_15(S, Cat, Ss, Stack, T, Ts, Tzr).
 
@@ -1179,7 +1194,7 @@ yeccpars2_16(S, '-', Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_16(S, '[', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 16, Ss, Stack, T, Ts, Tzr);
 yeccpars2_16(S, ']', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 115, Ss, Stack, T, Ts, Tzr);
+ yeccpars1(S, 120, Ss, Stack, T, Ts, Tzr);
 yeccpars2_16(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_16(S, 'float', Ss, Stack, T, Ts, Tzr) ->
@@ -1206,17 +1221,17 @@ yeccpars2_17(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 -dialyzer({nowarn_function, yeccpars2_18/7}).
 -compile({nowarn_unused_function,  yeccpars2_18/7}).
 yeccpars2_18(S, 'chars', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 106, Ss, Stack, T, Ts, Tzr);
-yeccpars2_18(S, 'comment_end', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 107, Ss, Stack, T, Ts, Tzr);
-yeccpars2_18(S, 'float', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 108, Ss, Stack, T, Ts, Tzr);
-yeccpars2_18(S, 'int', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 109, Ss, Stack, T, Ts, Tzr);
-yeccpars2_18(S, 'name', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 110, Ss, Stack, T, Ts, Tzr);
-yeccpars2_18(S, 'string', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 111, Ss, Stack, T, Ts, Tzr);
+yeccpars2_18(S, 'comment_end', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 112, Ss, Stack, T, Ts, Tzr);
+yeccpars2_18(S, 'float', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 113, Ss, Stack, T, Ts, Tzr);
+yeccpars2_18(S, 'int', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 114, Ss, Stack, T, Ts, Tzr);
+yeccpars2_18(S, 'name', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 115, Ss, Stack, T, Ts, Tzr);
+yeccpars2_18(S, 'string', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 116, Ss, Stack, T, Ts, Tzr);
 yeccpars2_18(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
@@ -2042,6 +2057,8 @@ yeccpars2_101(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 -compile({nowarn_unused_function,  yeccpars2_102/7}).
 yeccpars2_102(S, '.', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 50, Ss, Stack, T, Ts, Tzr);
+yeccpars2_102(S, '[', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 104, Ss, Stack, T, Ts, Tzr);
 yeccpars2_102(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_102_(Stack),
@@ -2056,57 +2073,63 @@ yeccpars2_103(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 -dialyzer({nowarn_function, yeccpars2_104/7}).
 -compile({nowarn_unused_function,  yeccpars2_104/7}).
-yeccpars2_104(S, 'comment_end', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 113, Ss, Stack, T, Ts, Tzr);
+yeccpars2_104(S, 'sqstring', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 105, Ss, Stack, T, Ts, Tzr);
+yeccpars2_104(S, 'string', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 106, Ss, Stack, T, Ts, Tzr);
 yeccpars2_104(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_105/7}).
 -compile({nowarn_unused_function,  yeccpars2_105/7}).
-yeccpars2_105(S, 'chars', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 106, Ss, Stack, T, Ts, Tzr);
-yeccpars2_105(S, 'float', Ss, Stack, T, Ts, Tzr) ->
+yeccpars2_105(S, ']', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 108, Ss, Stack, T, Ts, Tzr);
-yeccpars2_105(S, 'int', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 109, Ss, Stack, T, Ts, Tzr);
-yeccpars2_105(S, 'name', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 110, Ss, Stack, T, Ts, Tzr);
-yeccpars2_105(S, 'string', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 111, Ss, Stack, T, Ts, Tzr);
-yeccpars2_105(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- NewStack = yeccpars2_105_(Stack),
- yeccgoto_comment_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+yeccpars2_105(_, _, _, _, T, _, _) ->
+ yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_106/7}).
 -compile({nowarn_unused_function,  yeccpars2_106/7}).
-yeccpars2_106(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- NewStack = yeccpars2_106_(Stack),
- yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+yeccpars2_106(S, ']', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 107, Ss, Stack, T, Ts, Tzr);
+yeccpars2_106(_, _, _, _, T, _, _) ->
+ yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_107/7}).
 -compile({nowarn_unused_function,  yeccpars2_107/7}).
 yeccpars2_107(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
+ [_,_,_,_|Nss] = Ss,
  NewStack = yeccpars2_107_(Stack),
- yeccgoto_comment(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_108/7}).
 -compile({nowarn_unused_function,  yeccpars2_108/7}).
 yeccpars2_108(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_,_,_|Nss] = Ss,
  NewStack = yeccpars2_108_(Stack),
- yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_109/7}).
 -compile({nowarn_unused_function,  yeccpars2_109/7}).
-yeccpars2_109(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- NewStack = yeccpars2_109_(Stack),
- yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+yeccpars2_109(S, 'comment_end', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 118, Ss, Stack, T, Ts, Tzr);
+yeccpars2_109(_, _, _, _, T, _, _) ->
+ yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_110/7}).
 -compile({nowarn_unused_function,  yeccpars2_110/7}).
+yeccpars2_110(S, 'chars', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 111, Ss, Stack, T, Ts, Tzr);
+yeccpars2_110(S, 'float', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 113, Ss, Stack, T, Ts, Tzr);
+yeccpars2_110(S, 'int', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 114, Ss, Stack, T, Ts, Tzr);
+yeccpars2_110(S, 'name', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 115, Ss, Stack, T, Ts, Tzr);
+yeccpars2_110(S, 'string', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 116, Ss, Stack, T, Ts, Tzr);
 yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_110_(Stack),
- yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_comment_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_111/7}).
 -compile({nowarn_unused_function,  yeccpars2_111/7}).
@@ -2119,142 +2142,134 @@ yeccpars2_111(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_112(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_112_(Stack),
- yeccgoto_comment_content(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_comment(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_113/7}).
 -compile({nowarn_unused_function,  yeccpars2_113/7}).
 yeccpars2_113(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
  NewStack = yeccpars2_113_(Stack),
- yeccgoto_comment(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_114/7}).
 -compile({nowarn_unused_function,  yeccpars2_114/7}).
-yeccpars2_114(S, ']', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 116, Ss, Stack, T, Ts, Tzr);
-yeccpars2_114(_, _, _, _, T, _, _) ->
- yeccerror(T).
+yeccpars2_114(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ NewStack = yeccpars2_114_(Stack),
+ yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_115/7}).
 -compile({nowarn_unused_function,  yeccpars2_115/7}).
 yeccpars2_115(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
  NewStack = yeccpars2_115_(Stack),
- yeccgoto_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_116/7}).
 -compile({nowarn_unused_function,  yeccpars2_116/7}).
 yeccpars2_116(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
  NewStack = yeccpars2_116_(Stack),
- yeccgoto_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_cmt_content(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_117/7}).
 -compile({nowarn_unused_function,  yeccpars2_117/7}).
-yeccpars2_117(S, ')', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 119, Ss, Stack, T, Ts, Tzr);
 yeccpars2_117(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_|Nss] = Ss,
  NewStack = yeccpars2_117_(Stack),
- yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_comment_content(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_118/7}).
 -compile({nowarn_unused_function,  yeccpars2_118/7}).
 yeccpars2_118(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_|Nss] = Ss,
  NewStack = yeccpars2_118_(Stack),
- yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_comment(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_119/7}).
 -compile({nowarn_unused_function,  yeccpars2_119/7}).
-yeccpars2_119(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
- NewStack = yeccpars2_119_(Stack),
- yeccgoto_arith_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+yeccpars2_119(S, ']', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 121, Ss, Stack, T, Ts, Tzr);
+yeccpars2_119(_, _, _, _, T, _, _) ->
+ yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_120/7}).
 -compile({nowarn_unused_function,  yeccpars2_120/7}).
 yeccpars2_120(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_120_(Stack),
- yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_121/7}).
 -compile({nowarn_unused_function,  yeccpars2_121/7}).
 yeccpars2_121(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
+ [_,_|Nss] = Ss,
  NewStack = yeccpars2_121_(Stack),
- yeccgoto_comments(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_122/7}).
 -compile({nowarn_unused_function,  yeccpars2_122/7}).
-yeccpars2_122(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
+yeccpars2_122(S, ')', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 124, Ss, Stack, T, Ts, Tzr);
 yeccpars2_122(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
  NewStack = yeccpars2_122_(Stack),
- yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_123/7}).
 -compile({nowarn_unused_function,  yeccpars2_123/7}).
-yeccpars2_123(S, '&', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 42, Ss, Stack, T, Ts, Tzr);
-yeccpars2_123(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_123(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
  NewStack = yeccpars2_123_(Stack),
- yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_124/7}).
 -compile({nowarn_unused_function,  yeccpars2_124/7}).
-yeccpars2_124(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_124(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_|Nss] = Ss,
  NewStack = yeccpars2_124_(Stack),
- yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_arith_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_125/7}).
 -compile({nowarn_unused_function,  yeccpars2_125/7}).
 yeccpars2_125(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
+ [_|Nss] = Ss,
  NewStack = yeccpars2_125_(Stack),
  yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_126/7}).
 -compile({nowarn_unused_function,  yeccpars2_126/7}).
 yeccpars2_126(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
+ [_|Nss] = Ss,
  NewStack = yeccpars2_126_(Stack),
- yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_comments(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_127/7}).
 -compile({nowarn_unused_function,  yeccpars2_127/7}).
+yeccpars2_127(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_127(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
+ [_|Nss] = Ss,
  NewStack = yeccpars2_127_(Stack),
  yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_128/7}).
 -compile({nowarn_unused_function,  yeccpars2_128/7}).
+yeccpars2_128(S, '&', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 42, Ss, Stack, T, Ts, Tzr);
+yeccpars2_128(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_128(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
+ [_|Nss] = Ss,
  NewStack = yeccpars2_128_(Stack),
  yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_129/7}).
 -compile({nowarn_unused_function,  yeccpars2_129/7}).
-yeccpars2_129(S, '&', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 42, Ss, Stack, T, Ts, Tzr);
+yeccpars2_129(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_129(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
  NewStack = yeccpars2_129_(Stack),
- yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_130/7}).
 -compile({nowarn_unused_function,  yeccpars2_130/7}).
-yeccpars2_130(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_130(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
+ [_,_|Nss] = Ss,
  NewStack = yeccpars2_130_(Stack),
  yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
@@ -2267,8 +2282,6 @@ yeccpars2_131(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 -dialyzer({nowarn_function, yeccpars2_132/7}).
 -compile({nowarn_unused_function,  yeccpars2_132/7}).
-yeccpars2_132(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_132(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_132_(Stack),
@@ -2277,152 +2290,193 @@ yeccpars2_132(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 -dialyzer({nowarn_function, yeccpars2_133/7}).
 -compile({nowarn_unused_function,  yeccpars2_133/7}).
 yeccpars2_133(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_,_|Nss] = Ss,
+ [_,_|Nss] = Ss,
  NewStack = yeccpars2_133_(Stack),
  yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_134/7}).
 -compile({nowarn_unused_function,  yeccpars2_134/7}).
+yeccpars2_134(S, '&', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 42, Ss, Stack, T, Ts, Tzr);
 yeccpars2_134(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_134_(Stack),
- yeccgoto_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_135/7}).
 -compile({nowarn_unused_function,  yeccpars2_135/7}).
+yeccpars2_135(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
 yeccpars2_135(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_135_(Stack),
- yeccgoto_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
-yeccpars2_136(S, '-', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 138, Ss, Stack, T, Ts, Tzr);
-yeccpars2_136(S, 'float', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 44, Ss, Stack, T, Ts, Tzr);
-yeccpars2_136(S, 'funct', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 45, Ss, Stack, T, Ts, Tzr);
-yeccpars2_136(S, 'int', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 46, Ss, Stack, T, Ts, Tzr);
-yeccpars2_136(S, 'msg_obj', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 47, Ss, Stack, T, Ts, Tzr);
-yeccpars2_136(S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_cont_0(S, Cat, Ss, Stack, T, Ts, Tzr).
+-dialyzer({nowarn_function, yeccpars2_136/7}).
+-compile({nowarn_unused_function,  yeccpars2_136/7}).
+yeccpars2_136(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_|Nss] = Ss,
+ NewStack = yeccpars2_136_(Stack),
+ yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_137/7}).
 -compile({nowarn_unused_function,  yeccpars2_137/7}).
-yeccpars2_137(S, ']', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 141, Ss, Stack, T, Ts, Tzr);
-yeccpars2_137(_, _, _, _, T, _, _) ->
- yeccerror(T).
+yeccpars2_137(S, 'comment_start', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 18, Ss, Stack, T, Ts, Tzr);
+yeccpars2_137(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_|Nss] = Ss,
+ NewStack = yeccpars2_137_(Stack),
+ yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
-%% yeccpars2_138: see yeccpars2_42
+-dialyzer({nowarn_function, yeccpars2_138/7}).
+-compile({nowarn_unused_function,  yeccpars2_138/7}).
+yeccpars2_138(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_,_|Nss] = Ss,
+ NewStack = yeccpars2_138_(Stack),
+ yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_139/7}).
 -compile({nowarn_unused_function,  yeccpars2_139/7}).
-yeccpars2_139(S, ']', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 140, Ss, Stack, T, Ts, Tzr);
-yeccpars2_139(_, _, _, _, T, _, _) ->
- yeccerror(T).
+yeccpars2_139(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_|Nss] = Ss,
+ NewStack = yeccpars2_139_(Stack),
+ yeccgoto_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_140/7}).
 -compile({nowarn_unused_function,  yeccpars2_140/7}).
 yeccpars2_140(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_,_,_|Nss] = Ss,
+ [_|Nss] = Ss,
  NewStack = yeccpars2_140_(Stack),
- yeccgoto_funct_call_with_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
--dialyzer({nowarn_function, yeccpars2_141/7}).
--compile({nowarn_unused_function,  yeccpars2_141/7}).
-yeccpars2_141(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_,_|Nss] = Ss,
- NewStack = yeccpars2_141_(Stack),
- yeccgoto_funct_call_with_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+yeccpars2_141(S, '-', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 143, Ss, Stack, T, Ts, Tzr);
+yeccpars2_141(S, 'float', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 44, Ss, Stack, T, Ts, Tzr);
+yeccpars2_141(S, 'funct', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 45, Ss, Stack, T, Ts, Tzr);
+yeccpars2_141(S, 'int', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 46, Ss, Stack, T, Ts, Tzr);
+yeccpars2_141(S, 'msg_obj', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 47, Ss, Stack, T, Ts, Tzr);
+yeccpars2_141(S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_cont_0(S, Cat, Ss, Stack, T, Ts, Tzr).
 
-%% yeccpars2_142: see yeccpars2_73
-
--dialyzer({nowarn_function, yeccpars2_143/7}).
--compile({nowarn_unused_function,  yeccpars2_143/7}).
-yeccpars2_143(S, ')', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 144, Ss, Stack, T, Ts, Tzr);
-yeccpars2_143(_, _, _, _, T, _, _) ->
+-dialyzer({nowarn_function, yeccpars2_142/7}).
+-compile({nowarn_unused_function,  yeccpars2_142/7}).
+yeccpars2_142(S, ']', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 146, Ss, Stack, T, Ts, Tzr);
+yeccpars2_142(_, _, _, _, T, _, _) ->
  yeccerror(T).
+
+%% yeccpars2_143: see yeccpars2_42
 
 -dialyzer({nowarn_function, yeccpars2_144/7}).
 -compile({nowarn_unused_function,  yeccpars2_144/7}).
-yeccpars2_144(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_,_|Nss] = Ss,
- NewStack = yeccpars2_144_(Stack),
- yeccgoto_statements(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+yeccpars2_144(S, ']', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 145, Ss, Stack, T, Ts, Tzr);
+yeccpars2_144(_, _, _, _, T, _, _) ->
+ yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_145/7}).
 -compile({nowarn_unused_function,  yeccpars2_145/7}).
 yeccpars2_145(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_|Nss] = Ss,
+ [_,_,_,_|Nss] = Ss,
  NewStack = yeccpars2_145_(Stack),
- yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_funct_call_with_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
-%% yeccpars2_146: see yeccpars2_15
+-dialyzer({nowarn_function, yeccpars2_146/7}).
+-compile({nowarn_unused_function,  yeccpars2_146/7}).
+yeccpars2_146(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_,_|Nss] = Ss,
+ NewStack = yeccpars2_146_(Stack),
+ yeccgoto_funct_call_with_array(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
--dialyzer({nowarn_function, yeccpars2_147/7}).
--compile({nowarn_unused_function,  yeccpars2_147/7}).
-yeccpars2_147(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- NewStack = yeccpars2_147_(Stack),
- yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+%% yeccpars2_147: see yeccpars2_73
 
 -dialyzer({nowarn_function, yeccpars2_148/7}).
 -compile({nowarn_unused_function,  yeccpars2_148/7}).
-yeccpars2_148(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- NewStack = yeccpars2_148_(Stack),
- yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+yeccpars2_148(S, ')', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 149, Ss, Stack, T, Ts, Tzr);
+yeccpars2_148(_, _, _, _, T, _, _) ->
+ yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_149/7}).
 -compile({nowarn_unused_function,  yeccpars2_149/7}).
 yeccpars2_149(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_,_|Nss] = Ss,
  NewStack = yeccpars2_149_(Stack),
- yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_statements(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_150/7}).
 -compile({nowarn_unused_function,  yeccpars2_150/7}).
 yeccpars2_150(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_|Nss] = Ss,
  NewStack = yeccpars2_150_(Stack),
- yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_statement(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
--dialyzer({nowarn_function, yeccpars2_151/7}).
--compile({nowarn_unused_function,  yeccpars2_151/7}).
-yeccpars2_151(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- NewStack = yeccpars2_151_(Stack),
- yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+%% yeccpars2_151: see yeccpars2_15
 
 -dialyzer({nowarn_function, yeccpars2_152/7}).
 -compile({nowarn_unused_function,  yeccpars2_152/7}).
-yeccpars2_152(S, '%', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 147, Ss, Stack, T, Ts, Tzr);
-yeccpars2_152(S, '*', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 148, Ss, Stack, T, Ts, Tzr);
-yeccpars2_152(S, '+', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 149, Ss, Stack, T, Ts, Tzr);
-yeccpars2_152(S, '-', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 150, Ss, Stack, T, Ts, Tzr);
-yeccpars2_152(S, '/', Ss, Stack, T, Ts, Tzr) ->
- yeccpars1(S, 151, Ss, Stack, T, Ts, Tzr);
 yeccpars2_152(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
  NewStack = yeccpars2_152_(Stack),
- yeccgoto_arith_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+ yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_153/7}).
 -compile({nowarn_unused_function,  yeccpars2_153/7}).
 yeccpars2_153(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_153_(Stack),
- yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+ yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
-%% yeccpars2_154: see yeccpars2_0
+-dialyzer({nowarn_function, yeccpars2_154/7}).
+-compile({nowarn_unused_function,  yeccpars2_154/7}).
+yeccpars2_154(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ NewStack = yeccpars2_154_(Stack),
+ yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_155/7}).
 -compile({nowarn_unused_function,  yeccpars2_155/7}).
 yeccpars2_155(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- [_,_|Nss] = Ss,
  NewStack = yeccpars2_155_(Stack),
+ yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+
+-dialyzer({nowarn_function, yeccpars2_156/7}).
+-compile({nowarn_unused_function,  yeccpars2_156/7}).
+yeccpars2_156(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ NewStack = yeccpars2_156_(Stack),
+ yeccgoto_arith_operators(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+
+-dialyzer({nowarn_function, yeccpars2_157/7}).
+-compile({nowarn_unused_function,  yeccpars2_157/7}).
+yeccpars2_157(S, '%', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 152, Ss, Stack, T, Ts, Tzr);
+yeccpars2_157(S, '*', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 153, Ss, Stack, T, Ts, Tzr);
+yeccpars2_157(S, '+', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 154, Ss, Stack, T, Ts, Tzr);
+yeccpars2_157(S, '-', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 155, Ss, Stack, T, Ts, Tzr);
+yeccpars2_157(S, '/', Ss, Stack, T, Ts, Tzr) ->
+ yeccpars1(S, 156, Ss, Stack, T, Ts, Tzr);
+yeccpars2_157(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_|Nss] = Ss,
+ NewStack = yeccpars2_157_(Stack),
+ yeccgoto_arith_expr(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
+
+-dialyzer({nowarn_function, yeccpars2_158/7}).
+-compile({nowarn_unused_function,  yeccpars2_158/7}).
+yeccpars2_158(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ NewStack = yeccpars2_158_(Stack),
+ yeccgoto_num(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
+
+%% yeccpars2_159: see yeccpars2_0
+
+-dialyzer({nowarn_function, yeccpars2_160/7}).
+-compile({nowarn_unused_function,  yeccpars2_160/7}).
+yeccpars2_160(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ [_,_|Nss] = Ss,
+ NewStack = yeccpars2_160_(Stack),
  yeccgoto_statements(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_ampersand/7}).
@@ -2433,23 +2487,23 @@ yeccgoto_ampersand(38, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_41(41, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_ampersand(41, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_41(41, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_ampersand(123, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_ampersand(128, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_41(41, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_ampersand(129, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_ampersand(134, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_41(41, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_ampersands/7}).
 -compile({nowarn_unused_function,  yeccgoto_ampersands/7}).
 yeccgoto_ampersands(10, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_130(130, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_135(135, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_ampersands(38=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_40(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_ampersands(41=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_87(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_ampersands(123=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_127(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_ampersands(129, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_132(132, Cat, Ss, Stack, T, Ts, Tzr).
+yeccgoto_ampersands(128=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_132(_S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_ampersands(134, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_137(137, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_arg/7}).
 -compile({nowarn_unused_function,  yeccgoto_arg/7}).
@@ -2469,13 +2523,13 @@ yeccgoto_arg(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_69(69, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_arg(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_69(69, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_arg(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_arg(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_69(69, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_args/7}).
 -compile({nowarn_unused_function,  yeccgoto_args/7}).
 yeccgoto_args(16, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_114(114, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_119(119, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_args(65, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_68(68, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_args(73=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -2488,17 +2542,17 @@ yeccgoto_args(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_93(93, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_args(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_99(99, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_args(142, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_143(143, Cat, Ss, Stack, T, Ts, Tzr).
+yeccgoto_args(147, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_148(148, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_arith_expr/7}).
 -compile({nowarn_unused_function,  yeccgoto_arith_expr/7}).
 yeccgoto_arith_expr(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_arith_expr(11, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_124(124, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_129(129, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_arith_expr(15, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_117(117, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_122(122, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_arith_expr(16, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_arith_expr(37=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -2521,19 +2575,19 @@ yeccgoto_arith_expr(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_arith_expr(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_arith_expr(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_arith_expr(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_arith_expr(146=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_153(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_arith_expr(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_arith_expr(151=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_158(_S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_arith_expr(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_arith_operators/7}).
 -compile({nowarn_unused_function,  yeccgoto_arith_operators/7}).
 yeccgoto_arith_operators(5, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_15(146, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_arith_operators(152, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_15(146, Cat, Ss, Stack, T, Ts, Tzr).
+ yeccpars2_15(151, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_arith_operators(157, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_15(151, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_array/7}).
 -compile({nowarn_unused_function,  yeccgoto_array/7}).
@@ -2555,17 +2609,17 @@ yeccgoto_array(92=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_array(98=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_array(142=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_array(147=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_array(154=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_array(159=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_cmt_content/7}).
 -compile({nowarn_unused_function,  yeccgoto_cmt_content/7}).
 yeccgoto_cmt_content(18, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_105(105, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_cmt_content(105, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_105(105, Cat, Ss, Stack, T, Ts, Tzr).
+ yeccpars2_110(110, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_cmt_content(110, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_110(110, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_comment/7}).
 -compile({nowarn_unused_function,  yeccgoto_comment/7}).
@@ -2595,40 +2649,40 @@ yeccgoto_comment(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comment(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(122, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(127, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(123, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(128, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(124, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(129, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(130, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(135, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(132, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(137, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comment(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(12, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_comment_content/7}).
 -compile({nowarn_unused_function,  yeccgoto_comment_content/7}).
 yeccgoto_comment_content(18, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_104(104, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comment_content(105=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_112(_S, Cat, Ss, Stack, T, Ts, Tzr).
+ yeccpars2_109(109, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_comment_content(110=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_117(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_comments/7}).
 -compile({nowarn_unused_function,  yeccgoto_comments/7}).
 yeccgoto_comments(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(6=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_145(_S, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_150(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(10, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_129(129, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_134(134, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(12=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_121(_S, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_126(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(14=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_120(_S, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_125(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(16, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(65, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -2645,19 +2699,19 @@ yeccgoto_comments(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_comments(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(122=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_128(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(123=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_126(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(124=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_125(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(130=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_131(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(132=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comments(127=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_133(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comments(128=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_131(_S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_comments(129=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_130(_S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_comments(135=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_136(_S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_comments(137=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_138(_S, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_comments(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_comments(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_comments(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_dot_name/7}).
@@ -2680,9 +2734,9 @@ yeccgoto_dot_name(102, Cat, Ss, Stack, T, Ts, Tzr) ->
 -dialyzer({nowarn_function, yeccgoto_dot_names/7}).
 -compile({nowarn_unused_function,  yeccgoto_dot_names/7}).
 yeccgoto_dot_names(8=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_135(_S, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_140(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_dot_names(9=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_134(_S, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_139(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_dot_names(24, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_91(91, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_dot_names(47, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -2699,7 +2753,7 @@ yeccgoto_dot_names(102=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 yeccgoto_expr(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(10, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_expr(11, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_123(123, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_128(128, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_expr(16, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(10, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_expr(37, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -2722,13 +2776,13 @@ yeccgoto_expr(95, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_96(96, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_expr(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(10, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_expr(136, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_137(137, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_expr(138, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_139(139, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_expr(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_expr(141, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_142(142, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_expr(143, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_144(144, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_expr(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(10, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_expr(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_expr(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(10, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_funct_call_with_array/7}).
@@ -2759,13 +2813,13 @@ yeccgoto_funct_call_with_array(95, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_funct_call_with_array(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_funct_call_with_array(136, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_funct_call_with_array(141, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_funct_call_with_array(138, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_funct_call_with_array(143, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_funct_call_with_array(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_funct_call_with_array(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_funct_call_with_array(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_funct_call_with_array(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_function_call/7}).
@@ -2796,13 +2850,13 @@ yeccgoto_function_call(95, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_function_call(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_function_call(136, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_function_call(141, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_function_call(138, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_function_call(143, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_function_call(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_function_call(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_function_call(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_function_call(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_function_definition/7}).
@@ -2825,9 +2879,9 @@ yeccgoto_function_definition(92=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_67(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_function_definition(98=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_67(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_function_definition(142=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_function_definition(147=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_67(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_function_definition(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_function_definition(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_7(7, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_hash_map/7}).
@@ -2835,7 +2889,7 @@ yeccgoto_function_definition(154, Cat, Ss, Stack, T, Ts, Tzr) ->
 yeccgoto_hash_map(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(6, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_hash_map(11, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_122(122, Cat, Ss, Stack, T, Ts, Tzr);
+ yeccpars2_127(127, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_hash_map(16, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(6, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_hash_map(65, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -2852,9 +2906,9 @@ yeccgoto_hash_map(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(6, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_hash_map(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(6, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_hash_map(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_hash_map(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(6, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_hash_map(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_hash_map(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(6, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_key_name/7}).
@@ -2908,11 +2962,11 @@ yeccgoto_num(92, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_5(5, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_num(98, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_5(5, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_num(142, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_num(147, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_5(5, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_num(146, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_152(152, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_num(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_num(151, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_157(157, Cat, Ss, Stack, T, Ts, Tzr);
+yeccgoto_num(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_5(5, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_num_function_call/7}).
@@ -2945,11 +2999,11 @@ yeccgoto_num_function_call(92=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_num_function_call(98=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_num_function_call(142=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_num_function_call(147=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_num_function_call(146=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_num_function_call(151=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_num_function_call(154=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_num_function_call(159=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_root/7}).
@@ -2977,17 +3031,17 @@ yeccgoto_statement(92=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_66(_S, Cat, Ss, Stack, T, Ts, Tzr);
 yeccgoto_statement(98=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_66(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_statement(142=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_statement(147=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_66(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_statement(154, Cat, Ss, Stack, T, Ts, Tzr) ->
+yeccgoto_statement(159, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_2(2, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccgoto_statements/7}).
 -compile({nowarn_unused_function,  yeccgoto_statements/7}).
 yeccgoto_statements(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_1(_S, Cat, Ss, Stack, T, Ts, Tzr);
-yeccgoto_statements(154=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
- yeccpars2_155(_S, Cat, Ss, Stack, T, Ts, Tzr).
+yeccgoto_statements(159=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
+ yeccpars2_160(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -compile({inline,yeccpars2_1_/1}).
 -dialyzer({nowarn_function, yeccpars2_1_/1}).
@@ -3012,7 +3066,7 @@ yeccpars2_2_(__Stack0) ->
 -compile({inline,yeccpars2_4_/1}).
 -dialyzer({nowarn_function, yeccpars2_4_/1}).
 -compile({nowarn_unused_function,  yeccpars2_4_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 203).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 205).
 yeccpars2_4_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3042,7 +3096,7 @@ yeccpars2_7_(__Stack0) ->
 -compile({inline,yeccpars2_8_/1}).
 -dialyzer({nowarn_function, yeccpars2_8_/1}).
 -compile({nowarn_unused_function,  yeccpars2_8_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 190).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 192).
 yeccpars2_8_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3052,7 +3106,7 @@ yeccpars2_8_(__Stack0) ->
 -compile({inline,yeccpars2_9_/1}).
 -dialyzer({nowarn_function, yeccpars2_9_/1}).
 -compile({nowarn_unused_function,  yeccpars2_9_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 194).
 yeccpars2_9_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3152,7 +3206,7 @@ yeccpars2_13_(__Stack0) ->
 -compile({inline,yeccpars2_14_/1}).
 -dialyzer({nowarn_function, yeccpars2_14_/1}).
 -compile({nowarn_unused_function,  yeccpars2_14_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 yeccpars2_14_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3252,7 +3306,7 @@ yeccpars2_20_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_20_/1}).
 -dialyzer({nowarn_function, yeccpars2_20_/1}).
 -compile({nowarn_unused_function,  yeccpars2_20_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 202).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 204).
 yeccpars2_20_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3342,7 +3396,7 @@ yeccpars2_23_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_23_/1}).
 -dialyzer({nowarn_function, yeccpars2_23_/1}).
 -compile({nowarn_unused_function,  yeccpars2_23_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 201).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 203).
 yeccpars2_23_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3362,7 +3416,7 @@ yeccpars2_25_(__Stack0) ->
 -compile({inline,yeccpars2_26_/1}).
 -dialyzer({nowarn_function, yeccpars2_26_/1}).
 -compile({nowarn_unused_function,  yeccpars2_26_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 194).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 196).
 yeccpars2_26_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3452,7 +3506,7 @@ yeccpars2_38_(__Stack0) ->
 -compile({inline,'yeccpars2_39_%'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_39_%'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_39_%'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 'yeccpars2_39_%'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3462,7 +3516,7 @@ yeccpars2_38_(__Stack0) ->
 -compile({inline,'yeccpars2_39_*'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_39_*'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_39_*'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 'yeccpars2_39_*'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3472,7 +3526,7 @@ yeccpars2_38_(__Stack0) ->
 -compile({inline,'yeccpars2_39_+'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_39_+'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_39_+'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 'yeccpars2_39_+'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3482,7 +3536,7 @@ yeccpars2_38_(__Stack0) ->
 -compile({inline,'yeccpars2_39_-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_39_-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_39_-'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 'yeccpars2_39_-'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3492,7 +3546,7 @@ yeccpars2_38_(__Stack0) ->
 -compile({inline,'yeccpars2_39_/'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_39_/'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_39_/'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 'yeccpars2_39_/'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3522,7 +3576,7 @@ yeccpars2_40_(__Stack0) ->
 -compile({inline,yeccpars2_41_/1}).
 -dialyzer({nowarn_function, yeccpars2_41_/1}).
 -compile({nowarn_unused_function,  yeccpars2_41_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 226).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 228).
 yeccpars2_41_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3532,7 +3586,7 @@ yeccpars2_41_(__Stack0) ->
 -compile({inline,yeccpars2_43_/1}).
 -dialyzer({nowarn_function, yeccpars2_43_/1}).
 -compile({nowarn_unused_function,  yeccpars2_43_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 224).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 226).
 yeccpars2_43_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3572,7 +3626,7 @@ yeccpars2_48_(__Stack0) ->
 -compile({inline,yeccpars2_49_/1}).
 -dialyzer({nowarn_function, yeccpars2_49_/1}).
 -compile({nowarn_unused_function,  yeccpars2_49_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 221).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 223).
 yeccpars2_49_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3582,7 +3636,7 @@ yeccpars2_49_(__Stack0) ->
 -compile({inline,yeccpars2_51_/1}).
 -dialyzer({nowarn_function, yeccpars2_51_/1}).
 -compile({nowarn_unused_function,  yeccpars2_51_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 219).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 221).
 yeccpars2_51_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3592,7 +3646,7 @@ yeccpars2_51_(__Stack0) ->
 -compile({inline,yeccpars2_52_/1}).
 -dialyzer({nowarn_function, yeccpars2_52_/1}).
 -compile({nowarn_unused_function,  yeccpars2_52_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 216).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 218).
 yeccpars2_52_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3602,7 +3656,7 @@ yeccpars2_52_(__Stack0) ->
 -compile({inline,yeccpars2_53_/1}).
 -dialyzer({nowarn_function, yeccpars2_53_/1}).
 -compile({nowarn_unused_function,  yeccpars2_53_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 217).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 219).
 yeccpars2_53_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3612,7 +3666,7 @@ yeccpars2_53_(__Stack0) ->
 -compile({inline,yeccpars2_54_/1}).
 -dialyzer({nowarn_function, yeccpars2_54_/1}).
 -compile({nowarn_unused_function,  yeccpars2_54_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 218).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 220).
 yeccpars2_54_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3622,7 +3676,7 @@ yeccpars2_54_(__Stack0) ->
 -compile({inline,yeccpars2_55_/1}).
 -dialyzer({nowarn_function, yeccpars2_55_/1}).
 -compile({nowarn_unused_function,  yeccpars2_55_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 222).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 224).
 yeccpars2_55_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3632,7 +3686,7 @@ yeccpars2_55_(__Stack0) ->
 -compile({inline,yeccpars2_57_/1}).
 -dialyzer({nowarn_function, yeccpars2_57_/1}).
 -compile({nowarn_unused_function,  yeccpars2_57_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 yeccpars2_57_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3642,7 +3696,7 @@ yeccpars2_57_(__Stack0) ->
 -compile({inline,yeccpars2_59_/1}).
 -dialyzer({nowarn_function, yeccpars2_59_/1}).
 -compile({nowarn_unused_function,  yeccpars2_59_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 202).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 204).
 yeccpars2_59_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3652,7 +3706,7 @@ yeccpars2_59_(__Stack0) ->
 -compile({inline,yeccpars2_61_/1}).
 -dialyzer({nowarn_function, yeccpars2_61_/1}).
 -compile({nowarn_unused_function,  yeccpars2_61_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 201).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 203).
 yeccpars2_61_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3662,7 +3716,7 @@ yeccpars2_61_(__Stack0) ->
 -compile({inline,yeccpars2_63_/1}).
 -dialyzer({nowarn_function, yeccpars2_63_/1}).
 -compile({nowarn_unused_function,  yeccpars2_63_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 200).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 202).
 yeccpars2_63_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3762,7 +3816,7 @@ yeccpars2_77_(__Stack0) ->
 -compile({inline,yeccpars2_78_/1}).
 -dialyzer({nowarn_function, yeccpars2_78_/1}).
 -compile({nowarn_unused_function,  yeccpars2_78_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 yeccpars2_78_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3772,7 +3826,7 @@ yeccpars2_78_(__Stack0) ->
 -compile({inline,yeccpars2_79_/1}).
 -dialyzer({nowarn_function, yeccpars2_79_/1}).
 -compile({nowarn_unused_function,  yeccpars2_79_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 201).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 203).
 yeccpars2_79_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3834,7 +3888,7 @@ yeccpars2_86_(__Stack0) ->
 -compile({inline,yeccpars2_87_/1}).
 -dialyzer({nowarn_function, yeccpars2_87_/1}).
 -compile({nowarn_unused_function,  yeccpars2_87_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 227).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 229).
 yeccpars2_87_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3944,7 +3998,7 @@ yeccpars2_91_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_91_/1}).
 -dialyzer({nowarn_function, yeccpars2_91_/1}).
 -compile({nowarn_unused_function,  yeccpars2_91_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 200).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 202).
 yeccpars2_91_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4202,54 +4256,24 @@ yeccpars2_103_(__Stack0) ->
                                 {var_ref, ___2, ___3}
   end | __Stack].
 
--compile({inline,yeccpars2_105_/1}).
--dialyzer({nowarn_function, yeccpars2_105_/1}).
--compile({nowarn_unused_function,  yeccpars2_105_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 0).
-yeccpars2_105_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-'$undefined'
-  end | __Stack].
-
--compile({inline,yeccpars2_106_/1}).
--dialyzer({nowarn_function, yeccpars2_106_/1}).
--compile({nowarn_unused_function,  yeccpars2_106_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 0).
-yeccpars2_106_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-'$undefined'
-  end | __Stack].
-
 -compile({inline,yeccpars2_107_/1}).
 -dialyzer({nowarn_function, yeccpars2_107_/1}).
 -compile({nowarn_unused_function,  yeccpars2_107_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 0).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 yeccpars2_107_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
+ [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
-'$undefined'
+                                      {dont_quote_key, ___2, ___4}
   end | __Stack].
 
 -compile({inline,yeccpars2_108_/1}).
 -dialyzer({nowarn_function, yeccpars2_108_/1}).
 -compile({nowarn_unused_function,  yeccpars2_108_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 0).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 yeccpars2_108_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
+ [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
-'$undefined'
-  end | __Stack].
-
--compile({inline,yeccpars2_109_/1}).
--dialyzer({nowarn_function, yeccpars2_109_/1}).
--compile({nowarn_unused_function,  yeccpars2_109_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 0).
-yeccpars2_109_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-'$undefined'
+                                        {dont_quote_key, ___2, ___4}
   end | __Stack].
 
 -compile({inline,yeccpars2_110_/1}).
@@ -4287,7 +4311,17 @@ yeccpars2_112_(__Stack0) ->
 -compile({nowarn_unused_function,  yeccpars2_113_/1}).
 -file("/code/src/erlang_red_jsonata_parser.yrl", 0).
 yeccpars2_113_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___1 | __Stack] = __Stack0,
+ [begin
+'$undefined'
+  end | __Stack].
+
+-compile({inline,yeccpars2_114_/1}).
+-dialyzer({nowarn_function, yeccpars2_114_/1}).
+-compile({nowarn_unused_function,  yeccpars2_114_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 0).
+yeccpars2_114_(__Stack0) ->
+ [___1 | __Stack] = __Stack0,
  [begin
 '$undefined'
   end | __Stack].
@@ -4295,334 +4329,374 @@ yeccpars2_113_(__Stack0) ->
 -compile({inline,yeccpars2_115_/1}).
 -dialyzer({nowarn_function, yeccpars2_115_/1}).
 -compile({nowarn_unused_function,  yeccpars2_115_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 168).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 0).
 yeccpars2_115_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
+ [___1 | __Stack] = __Stack0,
  [begin
-                   array_handler({no_args})
+'$undefined'
   end | __Stack].
 
 -compile({inline,yeccpars2_116_/1}).
 -dialyzer({nowarn_function, yeccpars2_116_/1}).
 -compile({nowarn_unused_function,  yeccpars2_116_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 169).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 0).
 yeccpars2_116_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___1 | __Stack] = __Stack0,
  [begin
-                        array_handler(___2)
+'$undefined'
   end | __Stack].
 
 -compile({inline,yeccpars2_117_/1}).
 -dialyzer({nowarn_function, yeccpars2_117_/1}).
 -compile({nowarn_unused_function,  yeccpars2_117_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
-yeccpars2_117_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-                    ___1
-  end | __Stack].
-
--compile({inline,yeccpars2_118_/1}).
--dialyzer({nowarn_function, yeccpars2_118_/1}).
--compile({nowarn_unused_function,  yeccpars2_118_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 201).
-yeccpars2_118_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-             ___1
-  end | __Stack].
-
--compile({inline,yeccpars2_119_/1}).
--dialyzer({nowarn_function, yeccpars2_119_/1}).
--compile({nowarn_unused_function,  yeccpars2_119_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 214).
-yeccpars2_119_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
- [begin
-                                   "(" ++ convert_arith_expr(___2) ++ ")"
-  end | __Stack].
-
--compile({inline,yeccpars2_120_/1}).
--dialyzer({nowarn_function, yeccpars2_120_/1}).
--compile({nowarn_unused_function,  yeccpars2_120_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 116).
-yeccpars2_120_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
- [begin
-                                   convert_arith_expr(___1)
-  end | __Stack].
-
--compile({inline,yeccpars2_121_/1}).
--dialyzer({nowarn_function, yeccpars2_121_/1}).
--compile({nowarn_unused_function,  yeccpars2_121_/1}).
 -file("/code/src/erlang_red_jsonata_parser.yrl", 0).
-yeccpars2_121_(__Stack0) ->
+yeccpars2_117_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
 '$undefined'
   end | __Stack].
 
+-compile({inline,yeccpars2_118_/1}).
+-dialyzer({nowarn_function, yeccpars2_118_/1}).
+-compile({nowarn_unused_function,  yeccpars2_118_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 0).
+yeccpars2_118_(__Stack0) ->
+ [___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+'$undefined'
+  end | __Stack].
+
+-compile({inline,yeccpars2_120_/1}).
+-dialyzer({nowarn_function, yeccpars2_120_/1}).
+-compile({nowarn_unused_function,  yeccpars2_120_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 168).
+yeccpars2_120_(__Stack0) ->
+ [___2,___1 | __Stack] = __Stack0,
+ [begin
+                   array_handler({no_args})
+  end | __Stack].
+
+-compile({inline,yeccpars2_121_/1}).
+-dialyzer({nowarn_function, yeccpars2_121_/1}).
+-compile({nowarn_unused_function,  yeccpars2_121_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 169).
+yeccpars2_121_(__Stack0) ->
+ [___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+                        array_handler(___2)
+  end | __Stack].
+
 -compile({inline,yeccpars2_122_/1}).
 -dialyzer({nowarn_function, yeccpars2_122_/1}).
 -compile({nowarn_unused_function,  yeccpars2_122_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 94).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 yeccpars2_122_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
- [begin
-                                 ___2
-  end | __Stack].
-
--compile({inline,yeccpars2_123_/1}).
--dialyzer({nowarn_function, yeccpars2_123_/1}).
--compile({nowarn_unused_function,  yeccpars2_123_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 99).
-yeccpars2_123_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
- [begin
-                             convert_expr(___2)
-  end | __Stack].
-
--compile({inline,yeccpars2_124_/1}).
--dialyzer({nowarn_function, yeccpars2_124_/1}).
--compile({nowarn_unused_function,  yeccpars2_124_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
-yeccpars2_124_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
                     ___1
   end | __Stack].
 
+-compile({inline,yeccpars2_123_/1}).
+-dialyzer({nowarn_function, yeccpars2_123_/1}).
+-compile({nowarn_unused_function,  yeccpars2_123_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 203).
+yeccpars2_123_(__Stack0) ->
+ [___1 | __Stack] = __Stack0,
+ [begin
+             ___1
+  end | __Stack].
+
+-compile({inline,yeccpars2_124_/1}).
+-dialyzer({nowarn_function, yeccpars2_124_/1}).
+-compile({nowarn_unused_function,  yeccpars2_124_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 216).
+yeccpars2_124_(__Stack0) ->
+ [___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+                                   "(" ++ convert_arith_expr(___2) ++ ")"
+  end | __Stack].
+
 -compile({inline,yeccpars2_125_/1}).
 -dialyzer({nowarn_function, yeccpars2_125_/1}).
 -compile({nowarn_unused_function,  yeccpars2_125_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 115).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 116).
 yeccpars2_125_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___2,___1 | __Stack] = __Stack0,
  [begin
-                                            convert_arith_expr(___2)
+                                   convert_arith_expr(___1)
   end | __Stack].
 
 -compile({inline,yeccpars2_126_/1}).
 -dialyzer({nowarn_function, yeccpars2_126_/1}).
 -compile({nowarn_unused_function,  yeccpars2_126_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 100).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 0).
 yeccpars2_126_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___2,___1 | __Stack] = __Stack0,
  [begin
-                                      convert_expr(___2)
+'$undefined'
   end | __Stack].
 
 -compile({inline,yeccpars2_127_/1}).
 -dialyzer({nowarn_function, yeccpars2_127_/1}).
 -compile({nowarn_unused_function,  yeccpars2_127_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 106).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 94).
 yeccpars2_127_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___2,___1 | __Stack] = __Stack0,
  [begin
-                               convert_string_concat([___2 | ___3])
+                                 ___2
   end | __Stack].
 
 -compile({inline,yeccpars2_128_/1}).
 -dialyzer({nowarn_function, yeccpars2_128_/1}).
 -compile({nowarn_unused_function,  yeccpars2_128_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 93).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 99).
 yeccpars2_128_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___2,___1 | __Stack] = __Stack0,
  [begin
-                                          ___2
+                             convert_expr(___2)
   end | __Stack].
 
 -compile({inline,yeccpars2_129_/1}).
 -dialyzer({nowarn_function, yeccpars2_129_/1}).
 -compile({nowarn_unused_function,  yeccpars2_129_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 98).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
 yeccpars2_129_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
+ [___1 | __Stack] = __Stack0,
  [begin
-                             convert_expr(___1)
+                    ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_130_/1}).
 -dialyzer({nowarn_function, yeccpars2_130_/1}).
 -compile({nowarn_unused_function,  yeccpars2_130_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 104).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 115).
 yeccpars2_130_(__Stack0) ->
- [___2,___1 | __Stack] = __Stack0,
+ [___3,___2,___1 | __Stack] = __Stack0,
  [begin
-                      convert_string_concat([___1 | ___2])
+                                            convert_arith_expr(___2)
   end | __Stack].
 
 -compile({inline,yeccpars2_131_/1}).
 -dialyzer({nowarn_function, yeccpars2_131_/1}).
 -compile({nowarn_unused_function,  yeccpars2_131_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 112).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 100).
 yeccpars2_131_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
-                               convert_string_concat([___1 | ___2])
+                                      convert_expr(___2)
   end | __Stack].
 
 -compile({inline,yeccpars2_132_/1}).
 -dialyzer({nowarn_function, yeccpars2_132_/1}).
 -compile({nowarn_unused_function,  yeccpars2_132_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 108).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 106).
 yeccpars2_132_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
-                               convert_string_concat([___1 | ___3])
+                               convert_string_concat([___2 | ___3])
   end | __Stack].
 
 -compile({inline,yeccpars2_133_/1}).
 -dialyzer({nowarn_function, yeccpars2_133_/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 110).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 93).
 yeccpars2_133_(__Stack0) ->
- [___4,___3,___2,___1 | __Stack] = __Stack0,
+ [___3,___2,___1 | __Stack] = __Stack0,
  [begin
-                                        convert_string_concat([___1|___3])
+                                          ___2
   end | __Stack].
 
 -compile({inline,yeccpars2_134_/1}).
 -dialyzer({nowarn_function, yeccpars2_134_/1}).
 -compile({nowarn_unused_function,  yeccpars2_134_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 193).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 98).
 yeccpars2_134_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
-                                          to_map_get(___2, ___1)
+                             convert_expr(___1)
   end | __Stack].
 
 -compile({inline,yeccpars2_135_/1}).
 -dialyzer({nowarn_function, yeccpars2_135_/1}).
 -compile({nowarn_unused_function,  yeccpars2_135_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 104).
 yeccpars2_135_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
-                                  to_map_get(___2, ___1)
+                      convert_string_concat([___1 | ___2])
+  end | __Stack].
+
+-compile({inline,yeccpars2_136_/1}).
+-dialyzer({nowarn_function, yeccpars2_136_/1}).
+-compile({nowarn_unused_function,  yeccpars2_136_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 112).
+yeccpars2_136_(__Stack0) ->
+ [___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+                               convert_string_concat([___1 | ___2])
+  end | __Stack].
+
+-compile({inline,yeccpars2_137_/1}).
+-dialyzer({nowarn_function, yeccpars2_137_/1}).
+-compile({nowarn_unused_function,  yeccpars2_137_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 108).
+yeccpars2_137_(__Stack0) ->
+ [___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+                               convert_string_concat([___1 | ___3])
+  end | __Stack].
+
+-compile({inline,yeccpars2_138_/1}).
+-dialyzer({nowarn_function, yeccpars2_138_/1}).
+-compile({nowarn_unused_function,  yeccpars2_138_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 110).
+yeccpars2_138_(__Stack0) ->
+ [___4,___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+                                        convert_string_concat([___1|___3])
+  end | __Stack].
+
+-compile({inline,yeccpars2_139_/1}).
+-dialyzer({nowarn_function, yeccpars2_139_/1}).
+-compile({nowarn_unused_function,  yeccpars2_139_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 195).
+yeccpars2_139_(__Stack0) ->
+ [___2,___1 | __Stack] = __Stack0,
+ [begin
+                                          to_map_get(___2, ___1)
   end | __Stack].
 
 -compile({inline,yeccpars2_140_/1}).
 -dialyzer({nowarn_function, yeccpars2_140_/1}).
 -compile({nowarn_unused_function,  yeccpars2_140_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 133).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 193).
 yeccpars2_140_(__Stack0) ->
+ [___2,___1 | __Stack] = __Stack0,
+ [begin
+                                  to_map_get(___2, ___1)
+  end | __Stack].
+
+-compile({inline,yeccpars2_145_/1}).
+-dialyzer({nowarn_function, yeccpars2_145_/1}).
+-compile({nowarn_unused_function,  yeccpars2_145_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 133).
+yeccpars2_145_(__Stack0) ->
  [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
                                                          
                  function_call_with_array(___1, negative, ___4)
   end | __Stack].
 
--compile({inline,yeccpars2_141_/1}).
--dialyzer({nowarn_function, yeccpars2_141_/1}).
--compile({nowarn_unused_function,  yeccpars2_141_/1}).
+-compile({inline,yeccpars2_146_/1}).
+-dialyzer({nowarn_function, yeccpars2_146_/1}).
+-compile({nowarn_unused_function,  yeccpars2_146_/1}).
 -file("/code/src/erlang_red_jsonata_parser.yrl", 131).
-yeccpars2_141_(__Stack0) ->
+yeccpars2_146_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
                                                      
                  function_call_with_array(___1, positive, ___3)
   end | __Stack].
 
--compile({inline,yeccpars2_144_/1}).
--dialyzer({nowarn_function, yeccpars2_144_/1}).
--compile({nowarn_unused_function,  yeccpars2_144_/1}).
+-compile({inline,yeccpars2_149_/1}).
+-dialyzer({nowarn_function, yeccpars2_149_/1}).
+-compile({nowarn_unused_function,  yeccpars2_149_/1}).
 -file("/code/src/erlang_red_jsonata_parser.yrl", 87).
-yeccpars2_144_(__Stack0) ->
+yeccpars2_149_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
                                                  [inline_funct_call(___1,___3)]
   end | __Stack].
 
--compile({inline,yeccpars2_145_/1}).
--dialyzer({nowarn_function, yeccpars2_145_/1}).
--compile({nowarn_unused_function,  yeccpars2_145_/1}).
+-compile({inline,yeccpars2_150_/1}).
+-dialyzer({nowarn_function, yeccpars2_150_/1}).
+-compile({nowarn_unused_function,  yeccpars2_150_/1}).
 -file("/code/src/erlang_red_jsonata_parser.yrl", 92).
-yeccpars2_145_(__Stack0) ->
+yeccpars2_150_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
                                  ___1
   end | __Stack].
 
--compile({inline,yeccpars2_147_/1}).
--dialyzer({nowarn_function, yeccpars2_147_/1}).
--compile({nowarn_unused_function,  yeccpars2_147_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 209).
-yeccpars2_147_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-                         ___1
-  end | __Stack].
-
--compile({inline,yeccpars2_148_/1}).
--dialyzer({nowarn_function, yeccpars2_148_/1}).
--compile({nowarn_unused_function,  yeccpars2_148_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 210).
-yeccpars2_148_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-                         ___1
-  end | __Stack].
-
--compile({inline,yeccpars2_149_/1}).
--dialyzer({nowarn_function, yeccpars2_149_/1}).
--compile({nowarn_unused_function,  yeccpars2_149_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 206).
-yeccpars2_149_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-                         ___1
-  end | __Stack].
-
--compile({inline,yeccpars2_150_/1}).
--dialyzer({nowarn_function, yeccpars2_150_/1}).
--compile({nowarn_unused_function,  yeccpars2_150_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 207).
-yeccpars2_150_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-                         ___1
-  end | __Stack].
-
--compile({inline,yeccpars2_151_/1}).
--dialyzer({nowarn_function, yeccpars2_151_/1}).
--compile({nowarn_unused_function,  yeccpars2_151_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 208).
-yeccpars2_151_(__Stack0) ->
- [___1 | __Stack] = __Stack0,
- [begin
-                         ___1
-  end | __Stack].
-
 -compile({inline,yeccpars2_152_/1}).
 -dialyzer({nowarn_function, yeccpars2_152_/1}).
 -compile({nowarn_unused_function,  yeccpars2_152_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 211).
 yeccpars2_152_(__Stack0) ->
- [___3,___2,___1 | __Stack] = __Stack0,
+ [___1 | __Stack] = __Stack0,
  [begin
-                                        {op, ___2, ___1, ___3 }
+                         ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_153_/1}).
 -dialyzer({nowarn_function, yeccpars2_153_/1}).
 -compile({nowarn_unused_function,  yeccpars2_153_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 204).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_153_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
-                    ___1
+                         ___1
+  end | __Stack].
+
+-compile({inline,yeccpars2_154_/1}).
+-dialyzer({nowarn_function, yeccpars2_154_/1}).
+-compile({nowarn_unused_function,  yeccpars2_154_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 208).
+yeccpars2_154_(__Stack0) ->
+ [___1 | __Stack] = __Stack0,
+ [begin
+                         ___1
   end | __Stack].
 
 -compile({inline,yeccpars2_155_/1}).
 -dialyzer({nowarn_function, yeccpars2_155_/1}).
 -compile({nowarn_unused_function,  yeccpars2_155_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 88).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 209).
 yeccpars2_155_(__Stack0) ->
+ [___1 | __Stack] = __Stack0,
+ [begin
+                         ___1
+  end | __Stack].
+
+-compile({inline,yeccpars2_156_/1}).
+-dialyzer({nowarn_function, yeccpars2_156_/1}).
+-compile({nowarn_unused_function,  yeccpars2_156_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 210).
+yeccpars2_156_(__Stack0) ->
+ [___1 | __Stack] = __Stack0,
+ [begin
+                         ___1
+  end | __Stack].
+
+-compile({inline,yeccpars2_157_/1}).
+-dialyzer({nowarn_function, yeccpars2_157_/1}).
+-compile({nowarn_unused_function,  yeccpars2_157_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 215).
+yeccpars2_157_(__Stack0) ->
+ [___3,___2,___1 | __Stack] = __Stack0,
+ [begin
+                                        {op, ___2, ___1, ___3 }
+  end | __Stack].
+
+-compile({inline,yeccpars2_158_/1}).
+-dialyzer({nowarn_function, yeccpars2_158_/1}).
+-compile({nowarn_unused_function,  yeccpars2_158_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 206).
+yeccpars2_158_(__Stack0) ->
+ [___1 | __Stack] = __Stack0,
+ [begin
+                    ___1
+  end | __Stack].
+
+-compile({inline,yeccpars2_160_/1}).
+-dialyzer({nowarn_function, yeccpars2_160_/1}).
+-compile({nowarn_unused_function,  yeccpars2_160_/1}).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 88).
+yeccpars2_160_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
                                          [___1|___3]
   end | __Stack].
 
 
--file("/code/src/erlang_red_jsonata_parser.yrl", 691).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 698).
