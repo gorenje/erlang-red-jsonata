@@ -3017,7 +3017,7 @@ yyaction_7(TokenLine) ->
 -compile({inline,yyaction_8/1}).
 -file("/code/src/erlang_red_jsonata_leex.xrl", 54).
 yyaction_8(TokenLine) ->
-     { token, { eq, TokenLine } } .
+     { token, { eq_eq, TokenLine } } .
 
 -compile({inline,yyaction_9/1}).
 -file("/code/src/erlang_red_jsonata_leex.xrl", 55).
