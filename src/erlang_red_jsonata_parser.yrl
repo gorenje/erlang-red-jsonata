@@ -43,8 +43,6 @@ Nonterminals
   statements
 .
 
-%%
-%%
 Terminals
   '&'
   '%'
@@ -62,6 +60,12 @@ Terminals
   ']'
   '{'
   '}'
+  lt
+  lt_eq
+  eq_eq
+  eq
+  gt
+  gt_eq
   chars
   comment_end
   comment_start
@@ -207,6 +211,7 @@ num -> msg_obj dot_names : to_map_get('$2').
 num -> int : '$1'.
 num -> float : '$1'.
 num -> num_function_call : '$1'.
+num -> string : '$1'.
 num -> arith_expr : '$1'.
 
 arith_operators -> '+' : '$1'.
@@ -215,9 +220,21 @@ arith_operators -> '/' : '$1'.
 arith_operators -> '%' : '$1'.
 arith_operators -> '*' : '$1'.
 
+%% for simplicity, lump the comparison operators  with the arithemtic
+%% operators. This isn't strictly true and will cause issues but until then.
+arith_operators -> lt : replace_op('$1', '<').
+arith_operators -> gt : replace_op('$1', '>').
+arith_operators -> eq : replace_op('$1', '==').
+arith_operators -> eq_eq : replace_op('$1', '==').
+arith_operators -> gt_eq : replace_op('$1', '>=').
+arith_operators -> lt_eq : replace_op('$1', '=<').
+
 %% arithmetic expressions
 arith_expr -> num arith_operators num : {op, '$2', '$1', '$3' }.
 arith_expr -> '(' arith_expr ')' : "(" ++ convert_arith_expr('$2') ++ ")".
+
+%% arith_expr -> num arith_operators num : {op, '$2', '$1', '$3' }.
+%% arith_expr -> '(' arith_expr ')' : "(" ++ convert_arith_expr('$2') ++ ")".
 
 dot_name -> '.' name : just_name('$2').
 dot_name -> '.' sqstring : just_name('$2').
@@ -251,6 +268,9 @@ comments -> comment comments.
 %%
 %%
 Erlang code.
+
+replace_op(D,E) ->
+    {E, element(2,D)}.
 
 convert_to_negative(Str) ->
     io_lib:format("-~s", [Str]).
@@ -623,6 +643,15 @@ convert_funct({funct,_LineNo,FunctName}, Expr) ->
                                          [args_to_string(Expr)]));
         type ->
             list_to_binary(io_lib:format("jsonata_type(~s)",
+                                         [args_to_string(Expr)]));
+        flowContext ->
+            list_to_binary(io_lib:format("get_from_context(flow, Msg, ~s)",
+                                         [args_to_string(Expr)]));
+        globalContext ->
+            list_to_binary(io_lib:format("get_from_context(global, Msg, ~s)",
+                                         [args_to_string(Expr)]));
+        boolean ->
+            list_to_binary(io_lib:format("jsonata_boolean(~s)",
                                          [args_to_string(Expr)]));
         erl ->
             list_to_binary(remove_quotes(Expr));
