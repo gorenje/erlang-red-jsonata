@@ -1326,7 +1326,7 @@ empty_funct_arguments_in_expr_test() ->
 
 unsupport_function_test() ->
     ?assertEqual(
-        {unsupported, <<"jsonata unsupported function: {fromMillis,[]}">>},
+        {unsupported, <<"jsonata unsupported function: \"$fromMillis\" - []">>},
         erlang_red_jsonata:execute(
             "1 + $fromMillis()",
             #{}
@@ -1383,7 +1383,7 @@ now_datestamp_with_millis_and_ampersand_test() ->
 now_datestamp_with_timezone_test() ->
     ?assertEqual(
         {unsupported,
-            <<"jsonata unsupported function: {jsonata_now,[1753451786639490,\"UTC\"]}">>},
+            <<"jsonata unsupported function: \"$jsonata_now\" - [1753451786639490,\"UTC\"]">>},
         erlang_red_jsonata:execute(
             "$now(1753451786639490, \"UTC\")",
             #{}
@@ -1837,13 +1837,118 @@ keys_of_list_of_maps_test() ->
 
 complicated_string_concat_test() ->
     ?assertEqual(
-        {ok, "cd base/repo && echo \"commit,author,author_email,date,epoch,message\" ; git log --pretty=format:%H,\\\"%an\\\",\\\"%ae\\\",\\\"%aD\\\",%at,\\\"%s\\\" refs/heads/branch"},
+        {ok,
+            "cd base/repo && echo \"commit,author,author_email,date,epoch,message\" ; git log --pretty=format:%H,\\\"%an\\\",\\\"%ae\\\",\\\"%aD\\\",%at,\\\"%s\\\" refs/heads/branch"},
         erlang_red_jsonata:execute(
             "\"cd \" & $$.gitbasedir & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" & $$.branch ",
             #{
-              <<"repo">> => "repo",
-              <<"gitbasedir">> => "base",
-              <<"branch">> => "branch"
+                <<"repo">> => "repo",
+                <<"gitbasedir">> => "base",
+                <<"branch">> => "branch"
             }
+        )
+    ).
+
+basic_boolean_operator_test() ->
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute(
+            "1 < 2",
+            #{}
+        )
+    ),
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute(
+            "$boolean(1 < 2)",
+            #{}
+        )
+    ),
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute(
+            "$not($boolean(1 >= 2))",
+            #{}
+        )
+    ).
+
+flow_context_test() ->
+    %% flow Contexts are defined but need a context provider for providing
+    %% the data they return. This is the content provider but normal that
+    %% will come from Erlang-Red as a function that access its context
+    %% providers.
+    CtP =
+        fun
+            (global, {two_args, _Name, _CtxName}) ->
+                erlang:error(jsonata_unsupported, [
+                    {<<"$globalContext">>, "only one argument allowed"}
+                ]);
+            (flow, {two_args, _Name, _CtxName}) ->
+                erlang:error(jsonata_unsupported, [
+                    {<<"$flowContext">>, "only one argument allowed"}
+                ]);
+            (flow, {one_arg, "name"}) ->
+                "banana";
+            (global, {one_arg, "fubar"}) ->
+                "apples";
+            (flow, {one_arg, Arg}) ->
+                {unbound_context_key, Arg};
+            (global, {one_arg, Arg}) ->
+                {unbound_context_key, Arg}
+        end,
+    %%
+    %% Jsonata test stanzas
+    ?assertEqual(
+        {ok, "hello banana workd"},
+        erlang_red_jsonata:execute(
+            "\"hello \" & $flowContext('name') & \" workd\"",
+            #{
+                '__context_provider' => CtP
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, "hello apples workd"},
+        erlang_red_jsonata:execute(
+            "\"hello \" & $globalContext('fubar') & \" workd\"",
+            #{
+                '__context_provider' => CtP
+            }
+        )
+    ),
+    ?assertEqual(
+        {unsupported,
+            <<"jsonata unsupported function: \"$globalContext\" - \"only one argument allowed\"">>},
+        erlang_red_jsonata:execute(
+            "\"hello \" & $globalContext('fubar','contextsoutce') & \" workd\"",
+            #{
+                '__context_provider' => CtP
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, {unbound_context_key, "banabab"}},
+        erlang_red_jsonata:execute(
+            "$globalContext('banabab')",
+            #{
+                '__context_provider' => CtP
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, "hello  workd"},
+        erlang_red_jsonata:execute(
+            "\"hello \" & $globalContext('banabab') & \" workd\"",
+            #{
+                '__context_provider' => CtP
+            }
+        )
+    ),
+    ?assertEqual(
+        {unsupported,
+            <<"jsonata unsupported function: \"$flowContext\" - \"context provider not defined\"">>},
+        erlang_red_jsonata:execute(
+            "\"hello \" & $flowContext('banabab') & \" workd\"",
+            #{}
         )
     ).

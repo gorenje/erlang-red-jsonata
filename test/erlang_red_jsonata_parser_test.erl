@@ -602,17 +602,52 @@ foreach_parser_test_() ->
       {
         escapes_in_string_concat,
           "\"cd \" & $flowContext(\"gitbasedir\") & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" & $$.branch ",
-          "fun (Msg) -> \"cd \" ++ any_to_list(unsupported_flowContext(\"gitbasedir\")) ++ \"/\" ++ any_to_list(maps:get(<<\"repo\">>, Msg)) ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ any_to_list(maps:get(<<\"branch\">>, Msg)) end."
+          "fun (Msg) -> \"cd \" ++ any_to_list(get_from_context(flow, Msg, \"gitbasedir\")) ++ \"/\" ++ any_to_list(maps:get(<<\"repo\">>, Msg)) ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ any_to_list(maps:get(<<\"branch\">>, Msg)) end."
+      },
+      {
+        flow_context_handler,
+        "\"hello \" & $flowContext('name') & \" workd\"",
+        "fun (Msg) ->
+              \"hello \" ++
+                any_to_list(get_from_context(flow, Msg, \"name\")) ++
+               \" workd\"
+         end."
+      },
+      {
+        flow_context_handler,
+        "$flowContext(\"name\")",
+        "fun (Msg) -> get_from_context(flow, Msg, \"name\") end."
+      },
+      {
+        logic_expressions,
+        "1 > 2",
+        "fun (Msg) -> 1 > 2 end."
+      },
+      {
+        logic_expressions_convert_gt_eq_lt_eq_eq,
+        "( 1 >= 2 ) >= ( 3 = 4 )",
+        "fun (Msg) -> (1 >= 2) >= (3 == 4) end."
+      },
+      {
+        logic_expressions_with_variables,
+        "$$.payload < 4",
+        "fun (Msg) -> maps:get(<<\"payload\">>, Msg) < 4 end."
+      },
+      {
+        logic_expressions_with_flow_context,
+        "$flowContext(\"fubar\") < 4",
+        "fun (Msg) -> get_from_context(flow, Msg, \"fubar\") < 4 end."
+      },
+      {
+        logic_expressions_as_function_args,
+        "$boolean(1 < 2)",
+        "fun (Msg) -> jsonata_boolean(1 < 2) end."
+      },
+      {
+        logic_expressions_as_function_args,
+        "$$.not_defined = \"\"",
+        "fun (Msg) -> maps:get(<<\"not_defined\">>, Msg) == \"\" end."
       }
-      %% {
-      %%   map_with_function_and_underscore_variable_names_as_list_indicies,
-      %%   "$map($$.payload, function($v) { $v['_msgid'][2]['d'] })",
-      %%   "fun (Msg) ->
-      %%       lists:map(fun(V) -> maps:get(<<\"_msgid\">>, V) end,
-      %%                 maps:get(<<\"payload\">>, Msg))
-      %%   end."
-      %% }
-
      ],
 
     TestList = [{
