@@ -63,6 +63,9 @@ At the time of writing, this library supports a minimum set of functionality of 
 | $type | Supported |
 | $substring | Supported |
 | $sum | Supported |
+| $boolean | Supported |
+| $flowContext | Supported - only one argument, not two |
+| $globalContext | Supported - only one argument, not two |
 | --- | --- |
 | $erl | (Erlang-RED only) Erlang operator for evaluating Erlang stanzas. Good for tuples and improper lists and atoms. |
 | $pauseMillis | (Erlang-RED only) Pause this many milli seconds |
