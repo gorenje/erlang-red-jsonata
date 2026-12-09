@@ -41,11 +41,14 @@ At the time of writing, this library supports a minimum set of functionality of 
 | Function | Comment |
 | ---- | ------- |
 | $append | Supported |
-| $base64encode | Supported |
 | $base64decode | Supported |
+| $base64encode | Supported |
+| $boolean | Supported |
 | $count | Supported |
 | $distinct | Supported |
+| $flowContext | Supported |
 | $formatBase | Supported |
+| $globalContext | Supported |
 | $join | Supported |
 | $keys | Supported |
 | $length | Supported |
@@ -59,13 +62,10 @@ At the time of writing, this library supports a minimum set of functionality of 
 | $replace | Supported - initial support for regular expressions |
 | $split | Supported |
 | $string | Supported |
-| $trim | Supported |
-| $type | Supported |
 | $substring | Supported |
 | $sum | Supported |
-| $boolean | Supported |
-| $flowContext | Supported - only one argument, not two |
-| $globalContext | Supported - only one argument, not two |
+| $trim | Supported |
+| $type | Supported |
 | --- | --- |
 | $erl | (Erlang-RED only) Erlang operator for evaluating Erlang stanzas. Good for tuples and improper lists and atoms. |
 | $pauseMillis | (Erlang-RED only) Pause this many milli seconds |
