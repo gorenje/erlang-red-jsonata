@@ -41,14 +41,27 @@ execute(JSONata, Msg) ->
                 {error, Error}
         end
     catch
+        %% function is not supported.
         error:jsonata_unsupported:Stacktrace ->
             [H | _] = Stacktrace,
-            {unsupported,
-                list_to_binary(
-                    io_lib:format(
-                        "jsonata unsupported function: ~p", element(3, H)
-                    )
-                )};
+            case element(3, H) of
+                [{Funct, ErrrMsg}] ->
+                    {unsupported,
+                        list_to_binary(
+                            io_lib:format(
+                                "jsonata unsupported function: ~p - ~p",
+                                [any_to_list(Funct), any_to_list(ErrrMsg)]
+                            )
+                        )};
+                _ ->
+                    {unsupported,
+                        list_to_binary(
+                            io_lib:format(
+                                "jsonata unsupported function: ~p",
+                                element(3, H)
+                            )
+                        )}
+            end;
         error:undefined:Stacktrace ->
             [H | _] = Stacktrace,
             {undefined,
@@ -165,6 +178,10 @@ handle_local_function(any_to_list, [Arg]) when is_atom(Arg) ->
     atom_to_list(Arg);
 handle_local_function(any_to_list, [Arg]) when is_map(Arg) ->
     binary_to_list(list_to_binary(json:encode(Arg)));
+% when a context key isn't bound, it defaults to empty string when used in
+% string concatenations.
+handle_local_function(any_to_list, [{unbound_context_key, _Arg}]) ->
+    "";
 handle_local_function(any_to_list, [Arg]) ->
     Arg;
 %%
@@ -404,9 +421,59 @@ handle_local_function(
         MatchLimit,
         []
     );
+%% context handling
+handle_local_function(
+    get_from_context,
+    [Src, #{'__context_provider' := CtxP} = _Msg, ParaName, ContextName]
+) ->
+    CtxP(Src, {two_args, ParaName, ContextName});
+handle_local_function(
+    get_from_context,
+    [Src, #{'__context_provider' := CtxP} = _Msg, ParaName]
+) when Src =:= flow; Src =:= global ->
+    CtxP(Src, {one_arg, ParaName});
+%% context provider in the Msg map hasn't been provided, error out.
+handle_local_function(
+    get_from_context,
+    [Src, _Msg, _ParaName]
+) when Src =:= flow; Src =:= global ->
+    erlang:error(jsonata_unsupported, [
+        {"$" ++ any_to_list(Src) ++ "Context", "context provider not defined"}
+    ]);
+handle_local_function(
+    get_from_context,
+    [Src, _Msg, _ParaName, _ContextName]
+) when Src =:= flow; Src =:= global ->
+    erlang:error(jsonata_unsupported, [
+        {"$" ++ any_to_list(Src) ++ "Context", "context provider not defined"}
+    ]);
+%%% the $boolean(...) does this :
+%%      Boolean : unchanged
+%%      string: empty : false
+%%      string: non-empty : true
+%%      number: 0 : false
+%%      number: non-zero : true
+%%      null : false
+%%      array: empty : false
+%%      array: contains a member that casts to true : true
+%%      array: all members cast to false : false
+%%      object: empty : false
+%%      object: non-empty : true
+%%      function : false
+handle_local_function(
+    jsonata_boolean,
+    []
+) ->
+    false;
+handle_local_function(
+    jsonata_boolean,
+    [Arg]
+) ->
+    to_bool(Arg);
+%%
 %% -------> fall through to unsupported
 handle_local_function(FunctionName, Args) ->
-    erlang:error(jsonata_unsupported, [{FunctionName, Args}]).
+    erlang:error(jsonata_unsupported, [{"$" ++ any_to_list(FunctionName), Args}]).
 
 %%
 %%
