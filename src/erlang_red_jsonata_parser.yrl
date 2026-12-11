@@ -91,6 +91,7 @@ Rootsymbol
 root -> statements : wrap_with_func(ignore_comments('$1')).
 
 statements -> statement : ['$1'].
+statements -> '-' statement : [convert_to_negative('$2')].
 statements -> function_definition : ['$1'].
 statements -> function_definition '(' args ')' : [inline_funct_call('$1','$3')].
 statements -> statement ';' statements : ['$1'|'$3'].
@@ -278,8 +279,14 @@ convert_to_negative(Str) ->
 function_call_with_array(FunCall, positive, {int, _L, V}) ->
     io_lib:format("lists:nth(~b, ~s)", [V+1, FunCall]);
 
+function_call_with_array(FunCall, positive, R) ->
+    io_lib:format("lists:nth(~s + 1, ~s)", [R, FunCall]);
+
 function_call_with_array(FunCall, negative, {int, _L, V}) ->
-    io_lib:format("lists:nth(~b, lists:reverse(~s))", [V, FunCall]).
+    io_lib:format("lists:nth(~b, lists:reverse(~s))", [V, FunCall]);
+
+function_call_with_array(FunCall, negative, R) ->
+    io_lib:format("lists:nth(~s, lists:reverse(~s))", [R, FunCall]).
 
 array_handler(V) ->
     io_lib:format("[~s]", [args_to_string(V)]).

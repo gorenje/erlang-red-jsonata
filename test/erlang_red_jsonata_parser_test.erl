@@ -647,6 +647,27 @@ foreach_parser_test_() ->
         logic_expressions_as_function_args,
         "$$.not_defined = \"\"",
         "fun (Msg) -> maps:get(<<\"not_defined\">>, Msg) == \"\" end."
+      },
+      {
+        context_as_array_indexed,
+        "$flowContext(\"ary\")[$$.parts.index]",
+        "fun (Msg) ->
+               lists:nth(maps:get(<<\"index\">>, maps:get(<<\"parts\">>,
+                    Msg)) + 1, get_from_context(flow, Msg, \"ary\"))
+         end."
+      },
+      {
+        context_as_array_negative_indexed,
+        "$flowContext(\"ary\")[-$$.parts.index]",
+        "fun (Msg) ->
+            lists:nth(maps:get(<<\"index\">>, maps:get(<<\"parts\">>, Msg)),
+               lists:reverse(get_from_context(flow, Msg, \"ary\")))
+         end."
+      },
+      {
+        context_as_array_negative_indexed_and_negative_value,
+        "-$flowContext(\"ary\")[-$$.parts.index]",
+        "fun (Msg) -> -lists:nth(maps:get(<<\"index\">>, maps:get(<<\"parts\">>, Msg)), lists:reverse(get_from_context(flow, Msg, \"ary\"))) end."
       }
      ],
 

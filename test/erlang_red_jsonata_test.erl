@@ -1952,3 +1952,76 @@ flow_context_test() ->
             #{}
         )
     ).
+
+flow_context_with_array_test() ->
+    %% flow Contexts are defined but need a context provider for providing
+    %% the data they return. This is the content provider but normal that
+    %% will come from Erlang-Red as a function that access its context
+    %% providers.
+    CtP =
+        fun
+            (global, {two_args, _Name, _CtxName}) ->
+                erlang:error(jsonata_unsupported, [
+                    {<<"$globalContext">>, "only one argument allowed"}
+                ]);
+            (flow, {two_args, _Name, _CtxName}) ->
+                erlang:error(jsonata_unsupported, [
+                    {<<"$flowContext">>, "only one argument allowed"}
+                ]);
+            (flow, {one_arg, "ary"}) ->
+                [1,2,3,4];
+            (flow, {one_arg, Arg}) ->
+                {unbound_context_key, Arg};
+            (global, {one_arg, Arg}) ->
+                {unbound_context_key, Arg}
+        end,
+    %%
+    %% Jsonata test stanzas
+    ?assertEqual(
+        {ok, 1},
+        erlang_red_jsonata:execute(
+            "$flowContext(\"ary\")[$$.parts.index]",
+            #{
+                '__context_provider' => CtP,
+                <<"parts">> => #{
+                                 <<"index">> => 0
+                                }
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok, 4},
+        erlang_red_jsonata:execute(
+            "$flowContext(\"ary\")[-$$.parts.index]",
+            #{
+                '__context_provider' => CtP,
+                <<"parts">> => #{
+                                 <<"index">> => 1
+                                }
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok, 3},
+        erlang_red_jsonata:execute(
+            "$flowContext(\"ary\")[-$$.parts.index]",
+            #{
+                '__context_provider' => CtP,
+                <<"parts">> => #{
+                                 <<"index">> => 2
+                                }
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok, -3},
+        erlang_red_jsonata:execute(
+            "-$flowContext(\"ary\")[-$$.parts.index]",
+            #{
+                '__context_provider' => CtP,
+                <<"parts">> => #{
+                                 <<"index">> => 2
+                                }
+            }
+        )
+      ).
