@@ -30,6 +30,8 @@ execute(JSONata, Msg) ->
                 case evaluate_erlang(binary_to_list(ErlangCode)) of
                     {ok, Func} ->
                         {ok, Func(Msg)};
+                    {error, _} = Error ->
+                        Error;
                     Error ->
                         ErrMsg = io_lib:format(
                             "Stanza: {{{ ~p }}} Error: ~p",
@@ -113,6 +115,8 @@ compile_to_function(JSONata) ->
                 case evaluate_erlang(binary_to_list(ErlangCode)) of
                     {ok, Func} ->
                         {ok, Func};
+                    {error, _} = Error ->
+                        Error;
                     Error ->
                         ErrMsg = io_lib:format(
                             "Stanza: {{{ ~p }}} Error: ~p",
@@ -120,6 +124,8 @@ compile_to_function(JSONata) ->
                         ),
                         {error, ErrMsg}
                 end;
+            {error, _} = Error ->
+                Error;
             Error ->
                 {error, Error}
         end
@@ -494,9 +500,13 @@ evaluate_erlang(Expression) ->
                         {value, Result, _} ->
                             {ok, Result}
                     end;
+                {error, _} = Error ->
+                    Error;
                 Error ->
                     {error, Error}
             end;
+        {error, _} = Error ->
+            Error;
         Error ->
             {error, Error}
     end.
