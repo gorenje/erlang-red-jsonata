@@ -668,6 +668,11 @@ foreach_parser_test_() ->
         context_as_array_negative_indexed_and_negative_value,
         "-$flowContext(\"ary\")[-$$.parts.index]",
         "fun (Msg) -> -lists:nth(maps:get(<<\"index\">>, maps:get(<<\"parts\">>, Msg)), lists:reverse(get_from_context(flow, Msg, \"ary\"))) end."
+      },
+      {
+        negative_flow_context,
+        "-$flowContext(\"value\")",
+        "fun (Msg) -> -get_from_context(flow, Msg, \"value\") end."
       }
      ],
 

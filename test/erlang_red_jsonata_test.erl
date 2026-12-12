@@ -897,8 +897,7 @@ count_and_length_test() ->
 parse_error_test() ->
     ?assertEqual(
         {error,
-            {error,
-                {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}}},
+            {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}},
         erlang_red_jsonata:execute(
             "$count($$.payload) /* comment",
             #{<<"payload">> => [1, 2, 3, 4]}
@@ -1790,14 +1789,13 @@ exceptions_and_errors_are_captured_test() ->
             #{}
         ),
     {error,
-        {error, {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}}} =
+        {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}} =
         erlang_red_jsonata:execute(
             "$$.payload + ",
             #{<<"payload">> => ""}
         ),
     {error,
-        {error,
-            {1, erlang_red_jsonata_parser, ["syntax error before: ", "'&'"]}}} =
+        {1, erlang_red_jsonata_parser, ["syntax error before: ", "'&'"]}} =
         erlang_red_jsonata:execute(
             "$$.payload + & \"\" ",
             #{<<"payload">> => "a"}

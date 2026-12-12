@@ -37,6 +37,8 @@ execute(JSONata, Msg) ->
                         ),
                         {error, ErrMsg}
                 end;
+            {error, _} = Error ->
+                Error;
             Error ->
                 {error, Error}
         end

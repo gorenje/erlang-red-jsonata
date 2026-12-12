@@ -13,7 +13,7 @@
 -module(erlang_red_jsonata_parser).
 -file("/code/src/erlang_red_jsonata_parser.erl", 14).
 -export([parse/1, parse_and_scan/1, format_error/1]).
--file("/code/src/erlang_red_jsonata_parser.yrl", 272).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 271).
 
 replace_op(D,E) ->
     {E, element(2,D)}.
@@ -3309,7 +3309,7 @@ yeccpars2_2_(__Stack0) ->
 -compile({inline,yeccpars2_4_/1}).
 -dialyzer({nowarn_function, yeccpars2_4_/1}).
 -compile({nowarn_unused_function,  yeccpars2_4_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 211).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 210).
 yeccpars2_4_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3339,7 +3339,7 @@ yeccpars2_7_(__Stack0) ->
 -compile({inline,yeccpars2_8_/1}).
 -dialyzer({nowarn_function, yeccpars2_8_/1}).
 -compile({nowarn_unused_function,  yeccpars2_8_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 198).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 197).
 yeccpars2_8_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3349,7 +3349,7 @@ yeccpars2_8_(__Stack0) ->
 -compile({inline,yeccpars2_9_/1}).
 -dialyzer({nowarn_function, yeccpars2_9_/1}).
 -compile({nowarn_unused_function,  yeccpars2_9_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 200).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 199).
 yeccpars2_9_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3449,7 +3449,7 @@ yeccpars2_13_(__Stack0) ->
 -compile({inline,yeccpars2_14_/1}).
 -dialyzer({nowarn_function, yeccpars2_14_/1}).
 -compile({nowarn_unused_function,  yeccpars2_14_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_14_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3459,7 +3459,7 @@ yeccpars2_14_(__Stack0) ->
 -compile({inline,yeccpars2_18_/1}).
 -dialyzer({nowarn_function, yeccpars2_18_/1}).
 -compile({nowarn_unused_function,  yeccpars2_18_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 190).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 189).
 yeccpars2_18_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3469,7 +3469,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,'yeccpars2_21_$end'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_$end'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_$end'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_$end'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3479,7 +3479,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,'yeccpars2_21_&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_&'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_&'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3489,7 +3489,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,'yeccpars2_21_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_)'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_)'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3499,7 +3499,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,'yeccpars2_21_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_,'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_,'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3509,7 +3509,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,'yeccpars2_21_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_;'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_;'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3519,7 +3519,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,'yeccpars2_21_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_]'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_]'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3529,7 +3529,7 @@ yeccpars2_18_(__Stack0) ->
 -compile({inline,yeccpars2_21_comment_start/1}).
 -dialyzer({nowarn_function, yeccpars2_21_comment_start/1}).
 -compile({nowarn_unused_function,  yeccpars2_21_comment_start/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 yeccpars2_21_comment_start(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3539,7 +3539,7 @@ yeccpars2_21_comment_start(__Stack0) ->
 -compile({inline,'yeccpars2_21_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_21_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_21_}'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 'yeccpars2_21_}'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3549,7 +3549,7 @@ yeccpars2_21_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_21_/1}).
 -dialyzer({nowarn_function, yeccpars2_21_/1}).
 -compile({nowarn_unused_function,  yeccpars2_21_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 210).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 209).
 yeccpars2_21_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3559,7 +3559,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,'yeccpars2_24_$end'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_$end'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_$end'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_$end'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3569,7 +3569,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,'yeccpars2_24_&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_&'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_&'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3579,7 +3579,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,'yeccpars2_24_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_)'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_)'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3589,7 +3589,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,'yeccpars2_24_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_,'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_,'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3599,7 +3599,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,'yeccpars2_24_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_;'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_;'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3609,7 +3609,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,'yeccpars2_24_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_]'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_]'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3619,7 +3619,7 @@ yeccpars2_21_(__Stack0) ->
 -compile({inline,yeccpars2_24_comment_start/1}).
 -dialyzer({nowarn_function, yeccpars2_24_comment_start/1}).
 -compile({nowarn_unused_function,  yeccpars2_24_comment_start/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 yeccpars2_24_comment_start(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3629,7 +3629,7 @@ yeccpars2_24_comment_start(__Stack0) ->
 -compile({inline,'yeccpars2_24_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_24_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_24_}'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 'yeccpars2_24_}'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3639,7 +3639,7 @@ yeccpars2_24_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_24_/1}).
 -dialyzer({nowarn_function, yeccpars2_24_/1}).
 -compile({nowarn_unused_function,  yeccpars2_24_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 209).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 208).
 yeccpars2_24_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3649,7 +3649,7 @@ yeccpars2_24_(__Stack0) ->
 -compile({inline,yeccpars2_26_/1}).
 -dialyzer({nowarn_function, yeccpars2_26_/1}).
 -compile({nowarn_unused_function,  yeccpars2_26_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 193).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 192).
 yeccpars2_26_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3659,7 +3659,7 @@ yeccpars2_26_(__Stack0) ->
 -compile({inline,yeccpars2_27_/1}).
 -dialyzer({nowarn_function, yeccpars2_27_/1}).
 -compile({nowarn_unused_function,  yeccpars2_27_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 202).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 201).
 yeccpars2_27_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3669,7 +3669,7 @@ yeccpars2_27_(__Stack0) ->
 -compile({inline,yeccpars2_28_/1}).
 -dialyzer({nowarn_function, yeccpars2_28_/1}).
 -compile({nowarn_unused_function,  yeccpars2_28_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 189).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 188).
 yeccpars2_28_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3679,7 +3679,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,'yeccpars2_29_$end'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_$end'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_$end'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_$end'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3689,7 +3689,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,'yeccpars2_29_&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_&'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_&'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3699,7 +3699,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,'yeccpars2_29_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_)'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_)'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3709,7 +3709,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,'yeccpars2_29_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_,'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_,'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3719,7 +3719,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,'yeccpars2_29_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_;'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_;'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3729,7 +3729,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,'yeccpars2_29_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_]'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_]'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3739,7 +3739,7 @@ yeccpars2_28_(__Stack0) ->
 -compile({inline,yeccpars2_29_comment_start/1}).
 -dialyzer({nowarn_function, yeccpars2_29_comment_start/1}).
 -compile({nowarn_unused_function,  yeccpars2_29_comment_start/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 yeccpars2_29_comment_start(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3749,7 +3749,7 @@ yeccpars2_29_comment_start(__Stack0) ->
 -compile({inline,'yeccpars2_29_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_29_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_29_}'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 'yeccpars2_29_}'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3759,7 +3759,7 @@ yeccpars2_29_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_29_/1}).
 -dialyzer({nowarn_function, yeccpars2_29_/1}).
 -compile({nowarn_unused_function,  yeccpars2_29_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 212).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 211).
 yeccpars2_29_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3769,7 +3769,7 @@ yeccpars2_29_(__Stack0) ->
 -compile({inline,yeccpars2_32_/1}).
 -dialyzer({nowarn_function, yeccpars2_32_/1}).
 -compile({nowarn_unused_function,  yeccpars2_32_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 163).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 162).
 yeccpars2_32_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3779,7 +3779,7 @@ yeccpars2_32_(__Stack0) ->
 -compile({inline,yeccpars2_34_/1}).
 -dialyzer({nowarn_function, yeccpars2_34_/1}).
 -compile({nowarn_unused_function,  yeccpars2_34_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 156).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 155).
 yeccpars2_34_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3789,7 +3789,7 @@ yeccpars2_34_(__Stack0) ->
 -compile({inline,yeccpars2_35_/1}).
 -dialyzer({nowarn_function, yeccpars2_35_/1}).
 -compile({nowarn_unused_function,  yeccpars2_35_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 155).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 154).
 yeccpars2_35_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3799,7 +3799,7 @@ yeccpars2_35_(__Stack0) ->
 -compile({inline,yeccpars2_36_/1}).
 -dialyzer({nowarn_function, yeccpars2_36_/1}).
 -compile({nowarn_unused_function,  yeccpars2_36_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 154).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 153).
 yeccpars2_36_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3819,7 +3819,7 @@ yeccpars2_37_(__Stack0) ->
 -compile({inline,yeccpars2_39_/1}).
 -dialyzer({nowarn_function, yeccpars2_39_/1}).
 -compile({nowarn_unused_function,  yeccpars2_39_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 158).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 157).
 yeccpars2_39_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3829,7 +3829,7 @@ yeccpars2_39_(__Stack0) ->
 -compile({inline,'yeccpars2_40_%'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_40_%'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_40_%'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 'yeccpars2_40_%'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3839,7 +3839,7 @@ yeccpars2_39_(__Stack0) ->
 -compile({inline,'yeccpars2_40_*'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_40_*'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_40_*'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 'yeccpars2_40_*'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3849,7 +3849,7 @@ yeccpars2_39_(__Stack0) ->
 -compile({inline,'yeccpars2_40_+'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_40_+'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_40_+'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 'yeccpars2_40_+'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3859,7 +3859,7 @@ yeccpars2_39_(__Stack0) ->
 -compile({inline,'yeccpars2_40_-'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_40_-'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_40_-'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 'yeccpars2_40_-'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3869,7 +3869,7 @@ yeccpars2_39_(__Stack0) ->
 -compile({inline,'yeccpars2_40_/'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_40_/'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_40_/'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 'yeccpars2_40_/'(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3879,7 +3879,7 @@ yeccpars2_39_(__Stack0) ->
 -compile({inline,yeccpars2_40_eq/1}).
 -dialyzer({nowarn_function, yeccpars2_40_eq/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_eq/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_40_eq(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3889,7 +3889,7 @@ yeccpars2_40_eq(__Stack0) ->
 -compile({inline,yeccpars2_40_eq_eq/1}).
 -dialyzer({nowarn_function, yeccpars2_40_eq_eq/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_eq_eq/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_40_eq_eq(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3899,7 +3899,7 @@ yeccpars2_40_eq_eq(__Stack0) ->
 -compile({inline,yeccpars2_40_gt/1}).
 -dialyzer({nowarn_function, yeccpars2_40_gt/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_gt/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_40_gt(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3909,7 +3909,7 @@ yeccpars2_40_gt(__Stack0) ->
 -compile({inline,yeccpars2_40_gt_eq/1}).
 -dialyzer({nowarn_function, yeccpars2_40_gt_eq/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_gt_eq/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_40_gt_eq(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3919,7 +3919,7 @@ yeccpars2_40_gt_eq(__Stack0) ->
 -compile({inline,yeccpars2_40_lt/1}).
 -dialyzer({nowarn_function, yeccpars2_40_lt/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_lt/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_40_lt(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3929,7 +3929,7 @@ yeccpars2_40_lt(__Stack0) ->
 -compile({inline,yeccpars2_40_lt_eq/1}).
 -dialyzer({nowarn_function, yeccpars2_40_lt_eq/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_lt_eq/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_40_lt_eq(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3939,7 +3939,7 @@ yeccpars2_40_lt_eq(__Stack0) ->
 -compile({inline,yeccpars2_40_/1}).
 -dialyzer({nowarn_function, yeccpars2_40_/1}).
 -compile({nowarn_unused_function,  yeccpars2_40_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 159).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 158).
 yeccpars2_40_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3949,7 +3949,7 @@ yeccpars2_40_(__Stack0) ->
 -compile({inline,yeccpars2_41_/1}).
 -dialyzer({nowarn_function, yeccpars2_41_/1}).
 -compile({nowarn_unused_function,  yeccpars2_41_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 161).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 160).
 yeccpars2_41_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3959,7 +3959,7 @@ yeccpars2_41_(__Stack0) ->
 -compile({inline,yeccpars2_42_/1}).
 -dialyzer({nowarn_function, yeccpars2_42_/1}).
 -compile({nowarn_unused_function,  yeccpars2_42_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 247).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 246).
 yeccpars2_42_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3969,7 +3969,7 @@ yeccpars2_42_(__Stack0) ->
 -compile({inline,yeccpars2_44_/1}).
 -dialyzer({nowarn_function, yeccpars2_44_/1}).
 -compile({nowarn_unused_function,  yeccpars2_44_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 245).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 244).
 yeccpars2_44_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -3979,7 +3979,7 @@ yeccpars2_44_(__Stack0) ->
 -compile({inline,yeccpars2_45_/1}).
 -dialyzer({nowarn_function, yeccpars2_45_/1}).
 -compile({nowarn_unused_function,  yeccpars2_45_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 192).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 191).
 yeccpars2_45_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3989,7 +3989,7 @@ yeccpars2_45_(__Stack0) ->
 -compile({inline,yeccpars2_47_/1}).
 -dialyzer({nowarn_function, yeccpars2_47_/1}).
 -compile({nowarn_unused_function,  yeccpars2_47_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 191).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 190).
 yeccpars2_47_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -3999,7 +3999,7 @@ yeccpars2_47_(__Stack0) ->
 -compile({inline,yeccpars2_49_/1}).
 -dialyzer({nowarn_function, yeccpars2_49_/1}).
 -compile({nowarn_unused_function,  yeccpars2_49_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 188).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 187).
 yeccpars2_49_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4009,7 +4009,7 @@ yeccpars2_49_(__Stack0) ->
 -compile({inline,yeccpars2_50_/1}).
 -dialyzer({nowarn_function, yeccpars2_50_/1}).
 -compile({nowarn_unused_function,  yeccpars2_50_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 yeccpars2_50_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4019,7 +4019,7 @@ yeccpars2_50_(__Stack0) ->
 -compile({inline,yeccpars2_51_/1}).
 -dialyzer({nowarn_function, yeccpars2_51_/1}).
 -compile({nowarn_unused_function,  yeccpars2_51_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 242).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 241).
 yeccpars2_51_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4029,7 +4029,7 @@ yeccpars2_51_(__Stack0) ->
 -compile({inline,yeccpars2_53_/1}).
 -dialyzer({nowarn_function, yeccpars2_53_/1}).
 -compile({nowarn_unused_function,  yeccpars2_53_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 240).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 239).
 yeccpars2_53_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4039,7 +4039,7 @@ yeccpars2_53_(__Stack0) ->
 -compile({inline,yeccpars2_54_/1}).
 -dialyzer({nowarn_function, yeccpars2_54_/1}).
 -compile({nowarn_unused_function,  yeccpars2_54_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 237).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 236).
 yeccpars2_54_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4049,7 +4049,7 @@ yeccpars2_54_(__Stack0) ->
 -compile({inline,yeccpars2_55_/1}).
 -dialyzer({nowarn_function, yeccpars2_55_/1}).
 -compile({nowarn_unused_function,  yeccpars2_55_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 238).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 237).
 yeccpars2_55_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4059,7 +4059,7 @@ yeccpars2_55_(__Stack0) ->
 -compile({inline,yeccpars2_56_/1}).
 -dialyzer({nowarn_function, yeccpars2_56_/1}).
 -compile({nowarn_unused_function,  yeccpars2_56_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 239).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 238).
 yeccpars2_56_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4069,7 +4069,7 @@ yeccpars2_56_(__Stack0) ->
 -compile({inline,yeccpars2_57_/1}).
 -dialyzer({nowarn_function, yeccpars2_57_/1}).
 -compile({nowarn_unused_function,  yeccpars2_57_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 243).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 242).
 yeccpars2_57_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4079,7 +4079,7 @@ yeccpars2_57_(__Stack0) ->
 -compile({inline,yeccpars2_59_/1}).
 -dialyzer({nowarn_function, yeccpars2_59_/1}).
 -compile({nowarn_unused_function,  yeccpars2_59_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_59_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4089,7 +4089,7 @@ yeccpars2_59_(__Stack0) ->
 -compile({inline,yeccpars2_61_/1}).
 -dialyzer({nowarn_function, yeccpars2_61_/1}).
 -compile({nowarn_unused_function,  yeccpars2_61_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 210).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 209).
 yeccpars2_61_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4099,7 +4099,7 @@ yeccpars2_61_(__Stack0) ->
 -compile({inline,yeccpars2_63_/1}).
 -dialyzer({nowarn_function, yeccpars2_63_/1}).
 -compile({nowarn_unused_function,  yeccpars2_63_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 209).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 208).
 yeccpars2_63_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4109,7 +4109,7 @@ yeccpars2_63_(__Stack0) ->
 -compile({inline,yeccpars2_65_/1}).
 -dialyzer({nowarn_function, yeccpars2_65_/1}).
 -compile({nowarn_unused_function,  yeccpars2_65_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 212).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 211).
 yeccpars2_65_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4119,7 +4119,7 @@ yeccpars2_65_(__Stack0) ->
 -compile({inline,yeccpars2_66_/1}).
 -dialyzer({nowarn_function, yeccpars2_66_/1}).
 -compile({nowarn_unused_function,  yeccpars2_66_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 208).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 207).
 yeccpars2_66_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4129,7 +4129,7 @@ yeccpars2_66_(__Stack0) ->
 -compile({inline,yeccpars2_67_/1}).
 -dialyzer({nowarn_function, yeccpars2_67_/1}).
 -compile({nowarn_unused_function,  yeccpars2_67_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 184).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 183).
 yeccpars2_67_(__Stack0) ->
  [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4139,7 +4139,7 @@ yeccpars2_67_(__Stack0) ->
 -compile({inline,yeccpars2_69_/1}).
 -dialyzer({nowarn_function, yeccpars2_69_/1}).
 -compile({nowarn_unused_function,  yeccpars2_69_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 172).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 171).
 yeccpars2_69_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4149,7 +4149,7 @@ yeccpars2_69_(__Stack0) ->
 -compile({inline,yeccpars2_70_/1}).
 -dialyzer({nowarn_function, yeccpars2_70_/1}).
 -compile({nowarn_unused_function,  yeccpars2_70_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 171).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 170).
 yeccpars2_70_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4159,7 +4159,7 @@ yeccpars2_70_(__Stack0) ->
 -compile({inline,yeccpars2_72_/1}).
 -dialyzer({nowarn_function, yeccpars2_72_/1}).
 -compile({nowarn_unused_function,  yeccpars2_72_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 168).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 167).
 yeccpars2_72_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4169,7 +4169,7 @@ yeccpars2_72_(__Stack0) ->
 -compile({inline,yeccpars2_73_/1}).
 -dialyzer({nowarn_function, yeccpars2_73_/1}).
 -compile({nowarn_unused_function,  yeccpars2_73_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 152).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 151).
 yeccpars2_73_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4179,7 +4179,7 @@ yeccpars2_73_(__Stack0) ->
 -compile({inline,yeccpars2_75_/1}).
 -dialyzer({nowarn_function, yeccpars2_75_/1}).
 -compile({nowarn_unused_function,  yeccpars2_75_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 166).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 165).
 yeccpars2_75_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4189,7 +4189,7 @@ yeccpars2_75_(__Stack0) ->
 -compile({inline,yeccpars2_77_/1}).
 -dialyzer({nowarn_function, yeccpars2_77_/1}).
 -compile({nowarn_unused_function,  yeccpars2_77_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 167).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 166).
 yeccpars2_77_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4199,7 +4199,7 @@ yeccpars2_77_(__Stack0) ->
 -compile({inline,yeccpars2_79_/1}).
 -dialyzer({nowarn_function, yeccpars2_79_/1}).
 -compile({nowarn_unused_function,  yeccpars2_79_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 169).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 168).
 yeccpars2_79_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4209,7 +4209,7 @@ yeccpars2_79_(__Stack0) ->
 -compile({inline,yeccpars2_80_/1}).
 -dialyzer({nowarn_function, yeccpars2_80_/1}).
 -compile({nowarn_unused_function,  yeccpars2_80_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 151).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 150).
 yeccpars2_80_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4219,7 +4219,7 @@ yeccpars2_80_(__Stack0) ->
 -compile({inline,yeccpars2_81_/1}).
 -dialyzer({nowarn_function, yeccpars2_81_/1}).
 -compile({nowarn_unused_function,  yeccpars2_81_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_81_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4229,7 +4229,7 @@ yeccpars2_81_(__Stack0) ->
 -compile({inline,yeccpars2_82_/1}).
 -dialyzer({nowarn_function, yeccpars2_82_/1}).
 -compile({nowarn_unused_function,  yeccpars2_82_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 209).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 208).
 yeccpars2_82_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4239,7 +4239,7 @@ yeccpars2_82_(__Stack0) ->
 -compile({inline,yeccpars2_83_/1}).
 -dialyzer({nowarn_function, yeccpars2_83_/1}).
 -compile({nowarn_unused_function,  yeccpars2_83_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 182).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 181).
 yeccpars2_83_(__Stack0) ->
  [___6,___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4250,7 +4250,7 @@ yeccpars2_83_(__Stack0) ->
 -compile({inline,yeccpars2_84_/1}).
 -dialyzer({nowarn_function, yeccpars2_84_/1}).
 -compile({nowarn_unused_function,  yeccpars2_84_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 186).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 185).
 yeccpars2_84_(__Stack0) ->
  [___6,___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4261,7 +4261,7 @@ yeccpars2_84_(__Stack0) ->
 -compile({inline,yeccpars2_85_/1}).
 -dialyzer({nowarn_function, yeccpars2_85_/1}).
 -compile({nowarn_unused_function,  yeccpars2_85_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 185).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 184).
 yeccpars2_85_(__Stack0) ->
  [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4271,7 +4271,7 @@ yeccpars2_85_(__Stack0) ->
 -compile({inline,yeccpars2_88_/1}).
 -dialyzer({nowarn_function, yeccpars2_88_/1}).
 -compile({nowarn_unused_function,  yeccpars2_88_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 yeccpars2_88_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4281,7 +4281,7 @@ yeccpars2_88_(__Stack0) ->
 -compile({inline,yeccpars2_89_/1}).
 -dialyzer({nowarn_function, yeccpars2_89_/1}).
 -compile({nowarn_unused_function,  yeccpars2_89_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 yeccpars2_89_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4291,7 +4291,7 @@ yeccpars2_89_(__Stack0) ->
 -compile({inline,yeccpars2_90_/1}).
 -dialyzer({nowarn_function, yeccpars2_90_/1}).
 -compile({nowarn_unused_function,  yeccpars2_90_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 248).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 247).
 yeccpars2_90_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4301,7 +4301,7 @@ yeccpars2_90_(__Stack0) ->
 -compile({inline,yeccpars2_92_/1}).
 -dialyzer({nowarn_function, yeccpars2_92_/1}).
 -compile({nowarn_unused_function,  yeccpars2_92_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 164).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 163).
 yeccpars2_92_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4321,7 +4321,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,'yeccpars2_94_$end'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_$end'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_$end'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_$end'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4331,7 +4331,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,'yeccpars2_94_&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_&'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_&'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4341,7 +4341,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,'yeccpars2_94_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_)'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_)'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4351,7 +4351,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,'yeccpars2_94_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_,'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_,'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4361,7 +4361,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,'yeccpars2_94_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_;'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_;'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4371,7 +4371,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,'yeccpars2_94_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_]'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_]'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4381,7 +4381,7 @@ yeccpars2_93_(__Stack0) ->
 -compile({inline,yeccpars2_94_comment_start/1}).
 -dialyzer({nowarn_function, yeccpars2_94_comment_start/1}).
 -compile({nowarn_unused_function,  yeccpars2_94_comment_start/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 yeccpars2_94_comment_start(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4391,7 +4391,7 @@ yeccpars2_94_comment_start(__Stack0) ->
 -compile({inline,'yeccpars2_94_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_94_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_94_}'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 181).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 180).
 'yeccpars2_94_}'(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4401,7 +4401,7 @@ yeccpars2_94_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_94_/1}).
 -dialyzer({nowarn_function, yeccpars2_94_/1}).
 -compile({nowarn_unused_function,  yeccpars2_94_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 208).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 207).
 yeccpars2_94_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4411,7 +4411,7 @@ yeccpars2_94_(__Stack0) ->
 -compile({inline,yeccpars2_100_/1}).
 -dialyzer({nowarn_function, yeccpars2_100_/1}).
 -compile({nowarn_unused_function,  yeccpars2_100_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 145).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 144).
 yeccpars2_100_(__Stack0) ->
  [___7,___6,___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4422,7 +4422,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_$end'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_$end'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_$end'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_$end'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4432,7 +4432,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_&'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_&'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4442,7 +4442,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_)'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_)'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4452,7 +4452,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_,'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_,'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4462,7 +4462,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_.'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_.'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_.'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_.'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4472,7 +4472,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_;'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_;'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4482,7 +4482,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_['/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_['/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_['/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_['(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4492,7 +4492,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,'yeccpars2_103_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_]'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_]'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4502,7 +4502,7 @@ yeccpars2_100_(__Stack0) ->
 -compile({inline,yeccpars2_103_comment_start/1}).
 -dialyzer({nowarn_function, yeccpars2_103_comment_start/1}).
 -compile({nowarn_unused_function,  yeccpars2_103_comment_start/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 yeccpars2_103_comment_start(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4512,7 +4512,7 @@ yeccpars2_103_comment_start(__Stack0) ->
 -compile({inline,'yeccpars2_103_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_103_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_103_}'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 143).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 142).
 'yeccpars2_103_}'(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4522,7 +4522,7 @@ yeccpars2_103_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_103_/1}).
 -dialyzer({nowarn_function, yeccpars2_103_/1}).
 -compile({nowarn_unused_function,  yeccpars2_103_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 152).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 151).
 yeccpars2_103_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4532,7 +4532,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_$end'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_$end'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_$end'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_$end'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4542,7 +4542,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_&'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_&'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_&'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_&'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4552,7 +4552,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_)'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_)'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_)'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_)'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4562,7 +4562,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_,'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_,'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_,'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_,'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4572,7 +4572,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_.'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_.'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_.'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_.'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4582,7 +4582,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_;'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_;'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_;'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_;'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4592,7 +4592,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_['/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_['/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_['/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_['(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4602,7 +4602,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,'yeccpars2_104_]'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_]'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_]'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_]'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4612,7 +4612,7 @@ yeccpars2_103_(__Stack0) ->
 -compile({inline,yeccpars2_104_comment_start/1}).
 -dialyzer({nowarn_function, yeccpars2_104_comment_start/1}).
 -compile({nowarn_unused_function,  yeccpars2_104_comment_start/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 yeccpars2_104_comment_start(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4622,7 +4622,7 @@ yeccpars2_104_comment_start(__Stack0) ->
 -compile({inline,'yeccpars2_104_}'/1}).
 -dialyzer({nowarn_function, 'yeccpars2_104_}'/1}).
 -compile({nowarn_unused_function,  'yeccpars2_104_}'/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 142).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 141).
 'yeccpars2_104_}'(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4632,7 +4632,7 @@ yeccpars2_104_comment_start(__Stack0) ->
 -compile({inline,yeccpars2_104_/1}).
 -dialyzer({nowarn_function, yeccpars2_104_/1}).
 -compile({nowarn_unused_function,  yeccpars2_104_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 151).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 150).
 yeccpars2_104_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4642,7 +4642,7 @@ yeccpars2_104_(__Stack0) ->
 -compile({inline,yeccpars2_105_/1}).
 -dialyzer({nowarn_function, yeccpars2_105_/1}).
 -compile({nowarn_unused_function,  yeccpars2_105_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 194).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 193).
 yeccpars2_105_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4652,7 +4652,7 @@ yeccpars2_105_(__Stack0) ->
 -compile({inline,yeccpars2_106_/1}).
 -dialyzer({nowarn_function, yeccpars2_106_/1}).
 -compile({nowarn_unused_function,  yeccpars2_106_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 195).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 194).
 yeccpars2_106_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4662,7 +4662,7 @@ yeccpars2_106_(__Stack0) ->
 -compile({inline,yeccpars2_110_/1}).
 -dialyzer({nowarn_function, yeccpars2_110_/1}).
 -compile({nowarn_unused_function,  yeccpars2_110_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 197).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 196).
 yeccpars2_110_(__Stack0) ->
  [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4672,7 +4672,7 @@ yeccpars2_110_(__Stack0) ->
 -compile({inline,yeccpars2_111_/1}).
 -dialyzer({nowarn_function, yeccpars2_111_/1}).
 -compile({nowarn_unused_function,  yeccpars2_111_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 196).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 195).
 yeccpars2_111_(__Stack0) ->
  [___5,___4,___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4772,7 +4772,7 @@ yeccpars2_121_(__Stack0) ->
 -compile({inline,yeccpars2_123_/1}).
 -dialyzer({nowarn_function, yeccpars2_123_/1}).
 -compile({nowarn_unused_function,  yeccpars2_123_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 174).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 173).
 yeccpars2_123_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4782,7 +4782,7 @@ yeccpars2_123_(__Stack0) ->
 -compile({inline,yeccpars2_124_/1}).
 -dialyzer({nowarn_function, yeccpars2_124_/1}).
 -compile({nowarn_unused_function,  yeccpars2_124_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 175).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 174).
 yeccpars2_124_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4802,7 +4802,7 @@ yeccpars2_125_(__Stack0) ->
 -compile({inline,yeccpars2_126_/1}).
 -dialyzer({nowarn_function, yeccpars2_126_/1}).
 -compile({nowarn_unused_function,  yeccpars2_126_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_126_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4812,7 +4812,7 @@ yeccpars2_126_(__Stack0) ->
 -compile({inline,yeccpars2_127_/1}).
 -dialyzer({nowarn_function, yeccpars2_127_/1}).
 -compile({nowarn_unused_function,  yeccpars2_127_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 209).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 208).
 yeccpars2_127_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4822,7 +4822,7 @@ yeccpars2_127_(__Stack0) ->
 -compile({inline,yeccpars2_128_/1}).
 -dialyzer({nowarn_function, yeccpars2_128_/1}).
 -compile({nowarn_unused_function,  yeccpars2_128_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 232).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 231).
 yeccpars2_128_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4872,7 +4872,7 @@ yeccpars2_132_(__Stack0) ->
 -compile({inline,yeccpars2_133_/1}).
 -dialyzer({nowarn_function, yeccpars2_133_/1}).
 -compile({nowarn_unused_function,  yeccpars2_133_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_133_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -4972,7 +4972,7 @@ yeccpars2_142_(__Stack0) ->
 -compile({inline,yeccpars2_143_/1}).
 -dialyzer({nowarn_function, yeccpars2_143_/1}).
 -compile({nowarn_unused_function,  yeccpars2_143_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 201).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 200).
 yeccpars2_143_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -4982,7 +4982,7 @@ yeccpars2_143_(__Stack0) ->
 -compile({inline,yeccpars2_144_/1}).
 -dialyzer({nowarn_function, yeccpars2_144_/1}).
 -compile({nowarn_unused_function,  yeccpars2_144_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 199).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 198).
 yeccpars2_144_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
  [begin
@@ -5034,7 +5034,7 @@ yeccpars2_154_(__Stack0) ->
 -compile({inline,yeccpars2_156_/1}).
 -dialyzer({nowarn_function, yeccpars2_156_/1}).
 -compile({nowarn_unused_function,  yeccpars2_156_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 218).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 217).
 yeccpars2_156_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5044,7 +5044,7 @@ yeccpars2_156_(__Stack0) ->
 -compile({inline,yeccpars2_157_/1}).
 -dialyzer({nowarn_function, yeccpars2_157_/1}).
 -compile({nowarn_unused_function,  yeccpars2_157_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 219).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 218).
 yeccpars2_157_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5054,7 +5054,7 @@ yeccpars2_157_(__Stack0) ->
 -compile({inline,yeccpars2_158_/1}).
 -dialyzer({nowarn_function, yeccpars2_158_/1}).
 -compile({nowarn_unused_function,  yeccpars2_158_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 215).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 214).
 yeccpars2_158_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5064,7 +5064,7 @@ yeccpars2_158_(__Stack0) ->
 -compile({inline,yeccpars2_159_/1}).
 -dialyzer({nowarn_function, yeccpars2_159_/1}).
 -compile({nowarn_unused_function,  yeccpars2_159_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 216).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 215).
 yeccpars2_159_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5074,7 +5074,7 @@ yeccpars2_159_(__Stack0) ->
 -compile({inline,yeccpars2_160_/1}).
 -dialyzer({nowarn_function, yeccpars2_160_/1}).
 -compile({nowarn_unused_function,  yeccpars2_160_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 217).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 216).
 yeccpars2_160_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5084,7 +5084,7 @@ yeccpars2_160_(__Stack0) ->
 -compile({inline,yeccpars2_161_/1}).
 -dialyzer({nowarn_function, yeccpars2_161_/1}).
 -compile({nowarn_unused_function,  yeccpars2_161_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 225).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 224).
 yeccpars2_161_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5094,7 +5094,7 @@ yeccpars2_161_(__Stack0) ->
 -compile({inline,yeccpars2_162_/1}).
 -dialyzer({nowarn_function, yeccpars2_162_/1}).
 -compile({nowarn_unused_function,  yeccpars2_162_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 226).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 225).
 yeccpars2_162_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5104,7 +5104,7 @@ yeccpars2_162_(__Stack0) ->
 -compile({inline,yeccpars2_163_/1}).
 -dialyzer({nowarn_function, yeccpars2_163_/1}).
 -compile({nowarn_unused_function,  yeccpars2_163_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 224).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 223).
 yeccpars2_163_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5114,7 +5114,7 @@ yeccpars2_163_(__Stack0) ->
 -compile({inline,yeccpars2_164_/1}).
 -dialyzer({nowarn_function, yeccpars2_164_/1}).
 -compile({nowarn_unused_function,  yeccpars2_164_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 227).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 226).
 yeccpars2_164_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5124,7 +5124,7 @@ yeccpars2_164_(__Stack0) ->
 -compile({inline,yeccpars2_165_/1}).
 -dialyzer({nowarn_function, yeccpars2_165_/1}).
 -compile({nowarn_unused_function,  yeccpars2_165_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 223).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 222).
 yeccpars2_165_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5134,7 +5134,7 @@ yeccpars2_165_(__Stack0) ->
 -compile({inline,yeccpars2_166_/1}).
 -dialyzer({nowarn_function, yeccpars2_166_/1}).
 -compile({nowarn_unused_function,  yeccpars2_166_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 228).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 227).
 yeccpars2_166_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5144,7 +5144,7 @@ yeccpars2_166_(__Stack0) ->
 -compile({inline,yeccpars2_167_/1}).
 -dialyzer({nowarn_function, yeccpars2_167_/1}).
 -compile({nowarn_unused_function,  yeccpars2_167_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 231).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 230).
 yeccpars2_167_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
  [begin
@@ -5154,7 +5154,7 @@ yeccpars2_167_(__Stack0) ->
 -compile({inline,yeccpars2_168_/1}).
 -dialyzer({nowarn_function, yeccpars2_168_/1}).
 -compile({nowarn_unused_function,  yeccpars2_168_/1}).
--file("/code/src/erlang_red_jsonata_parser.yrl", 213).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 212).
 yeccpars2_168_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
  [begin
@@ -5172,4 +5172,4 @@ yeccpars2_170_(__Stack0) ->
   end | __Stack].
 
 
--file("/code/src/erlang_red_jsonata_parser.yrl", 735).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 734).
