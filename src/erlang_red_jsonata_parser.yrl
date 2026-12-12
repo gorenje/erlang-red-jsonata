@@ -720,6 +720,8 @@ replace_single_quotes({sqstring, LineNo, Value}) ->
 %%
 wrap_with_func([]) ->
     list_to_binary(io_lib:format("fun (Msg) -> Msg end.",[]));
+wrap_with_func([V|T]) when is_list(V) ->
+    wrap_with_func(T, io_lib:format("~s", [V]));
 wrap_with_func([V|T]) ->
     wrap_with_func(T, io_lib:format("~s", [to_list(V)])).
 wrap_with_func([], Acc) ->

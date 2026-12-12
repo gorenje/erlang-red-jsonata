@@ -465,6 +465,8 @@ replace_single_quotes({sqstring, LineNo, Value}) ->
 %%
 wrap_with_func([]) ->
     list_to_binary(io_lib:format("fun (Msg) -> Msg end.",[]));
+wrap_with_func([V|T]) when is_list(V) ->
+    wrap_with_func(T, io_lib:format("~s", [V]));
 wrap_with_func([V|T]) ->
     wrap_with_func(T, io_lib:format("~s", [to_list(V)])).
 wrap_with_func([], Acc) ->
@@ -667,7 +669,7 @@ yecctoken2string1(Other) ->
 
 
 
--file("/code/src/erlang_red_jsonata_parser.erl", 670).
+-file("/code/src/erlang_red_jsonata_parser.erl", 672).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
 -compile({nowarn_unused_function,  yeccpars2/7}).
@@ -5172,4 +5174,4 @@ yeccpars2_170_(__Stack0) ->
   end | __Stack].
 
 
--file("/code/src/erlang_red_jsonata_parser.yrl", 734).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 736).

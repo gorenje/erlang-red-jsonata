@@ -673,6 +673,11 @@ foreach_parser_test_() ->
         negative_flow_context,
         "-$flowContext(\"value\")",
         "fun (Msg) -> -get_from_context(flow, Msg, \"value\") end."
+      },
+      {
+        single_number_stanza,
+        "1",
+        "fun (Msg) -> 1 end."
       }
      ],
 
