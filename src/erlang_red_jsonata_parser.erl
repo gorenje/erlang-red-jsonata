@@ -407,6 +407,9 @@ convert_funct({funct,_LineNo,FunctName}, Expr) ->
                                          [args_to_string(Expr)]));
         erl ->
             list_to_binary(remove_quotes(Expr));
+        lookup ->
+            list_to_binary(io_lib:format("jsonata_lookup(~s)",
+                                         [args_to_string(Expr)]));
         privdir ->
             StringArgTuple =
                 case Expr of
@@ -669,7 +672,7 @@ yecctoken2string1(Other) ->
 
 
 
--file("/code/src/erlang_red_jsonata_parser.erl", 672).
+-file("/code/src/erlang_red_jsonata_parser.erl", 675).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
 -compile({nowarn_unused_function,  yeccpars2/7}).
@@ -5174,4 +5177,4 @@ yeccpars2_170_(__Stack0) ->
   end | __Stack].
 
 
--file("/code/src/erlang_red_jsonata_parser.yrl", 736).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 739).

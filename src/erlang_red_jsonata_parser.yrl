@@ -662,6 +662,9 @@ convert_funct({funct,_LineNo,FunctName}, Expr) ->
                                          [args_to_string(Expr)]));
         erl ->
             list_to_binary(remove_quotes(Expr));
+        lookup ->
+            list_to_binary(io_lib:format("jsonata_lookup(~s)",
+                                         [args_to_string(Expr)]));
         privdir ->
             StringArgTuple =
                 case Expr of

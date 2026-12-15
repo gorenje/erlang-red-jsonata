@@ -478,10 +478,33 @@ handle_local_function(
     [Arg]
 ) ->
     to_bool(Arg);
+handle_local_function(
+    jsonata_lookup,
+    [Map, Key] = Args
+) when is_map(Map) ->
+    %% because if a key isn't defined, the property is unset, i.e., is
+    %% not defined, we need to signal that up to the caller so they can
+    %% remove the attribute from the Msg object.
+    case find_either_binary_or_string_key(Key, Map, undefined) of
+        error ->
+            erlang:error(undefined, [{"$lookup", Args}]);
+        {ok, Value} ->
+            Value
+    end;
+handle_local_function(
+    jsonata_lookup,
+    [_Map, _Key] = Args
+) ->
+    %% if something isn't a map, it's no defined. This will tell the caller
+    %% to remove the property that was meant to be set.
+    erlang:error(undefined, [{"$lookup", Args}]);
 %%
 %% -------> fall through to unsupported
 handle_local_function(FunctionName, Args) ->
-    erlang:error(jsonata_unsupported, [{"$" ++ any_to_list(FunctionName), Args}]).
+    erlang:error(
+        jsonata_unsupported,
+        [{"$" ++ any_to_list(FunctionName), Args}]
+    ).
 
 %%
 %%
@@ -620,3 +643,19 @@ to_bool(V) when is_atom(V) ->
     erlang:error(undefined, [V]);
 to_bool(_) ->
     true.
+
+%%
+%% used by the $lookup(..) handler to allow a key to be either a list
+%% or a binary.
+find_either_binary_or_string_key(
+    Key, Map, undefined
+) when is_list(Key); is_binary(Key) ->
+    find_either_binary_or_string_key(Key, Map, maps:find(Key, Map));
+find_either_binary_or_string_key(Key, Map, error) when is_list(Key) ->
+    maps:find(list_to_binary(Key), Map);
+find_either_binary_or_string_key(Key, Map, error) when is_binary(Key) ->
+    maps:find(binary_to_list(Key), Map);
+find_either_binary_or_string_key(_Key, _Map, {ok, V}) ->
+    {ok, V};
+find_either_binary_or_string_key(Key, Map, _) ->
+    maps:find(Key, Map).

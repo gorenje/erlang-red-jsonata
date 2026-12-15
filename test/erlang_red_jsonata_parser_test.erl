@@ -678,6 +678,17 @@ foreach_parser_test_() ->
         single_number_stanza,
         "1",
         "fun (Msg) -> 1 end."
+      },
+      {
+        lookup_function_stanza_with_flow_context,
+        "$lookup($flowContext(\"email_lookup\"), "++
+                 "$flowContext(\"default_owner\") )",
+        "fun (Msg) -> jsonata_lookup(get_from_context(flow, Msg, \"email_lookup\"), get_from_context(flow, Msg, \"default_owner\")) end."
+      },
+      {
+        lookup_function_stanza_with_flow_context_all_included,
+        "$lookup({ \"name\": \"value\"}, \"name\")",
+        "fun (Msg) -> jsonata_lookup(#{ <<\"name\">> => any_to_hashvalue(\"value\") }, \"name\") end."
       }
      ],
 

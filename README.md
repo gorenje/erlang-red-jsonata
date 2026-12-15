@@ -52,6 +52,7 @@ At the time of writing, this library supports a minimum set of functionality of 
 | $join | Supported |
 | $keys | Supported |
 | $length | Supported |
+| $lookup | Supported |
 | $map | Supported |
 | $match | Supported |
 | $millis | Supported - including the requirement that multiple calls produce the same value |

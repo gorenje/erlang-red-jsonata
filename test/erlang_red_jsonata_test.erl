@@ -896,8 +896,7 @@ count_and_length_test() ->
 
 parse_error_test() ->
     ?assertEqual(
-        {error,
-            {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}},
+        {error, {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}},
         erlang_red_jsonata:execute(
             "$count($$.payload) /* comment",
             #{<<"payload">> => [1, 2, 3, 4]}
@@ -1788,14 +1787,12 @@ exceptions_and_errors_are_captured_test() ->
             "$$.payload",
             #{}
         ),
-    {error,
-        {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}} =
+    {error, {1, erlang_red_jsonata_parser, ["syntax error before: ", []]}} =
         erlang_red_jsonata:execute(
             "$$.payload + ",
             #{<<"payload">> => ""}
         ),
-    {error,
-        {1, erlang_red_jsonata_parser, ["syntax error before: ", "'&'"]}} =
+    {error, {1, erlang_red_jsonata_parser, ["syntax error before: ", "'&'"]}} =
         erlang_red_jsonata:execute(
             "$$.payload + & \"\" ",
             #{<<"payload">> => "a"}
@@ -1951,6 +1948,75 @@ flow_context_test() ->
         )
     ).
 
+lookup_function_test() ->
+    ?assertEqual(
+        {ok, <<"value">>},
+        erlang_red_jsonata:execute(
+            "$lookup({ \"name\": \"value\"}, \"name\")",
+            #{}
+        )
+    ),
+    ?assertEqual(
+        {ok, <<"value">>},
+        erlang_red_jsonata:execute(
+            "$lookup($$.payload, $$.key)",
+            #{
+                <<"payload">> => #{
+                    <<"name">> => <<"value">>
+                },
+                <<"key">> => <<"name">>
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, <<"value">>},
+        erlang_red_jsonata:execute(
+            "$lookup($$.payload, $$.key)",
+            #{
+                <<"payload">> => #{
+                    <<"name">> => <<"value">>
+                },
+                <<"key">> => "name"
+            }
+        )
+    ),
+    ?assertEqual(
+        {undefined,
+            <<"jsonata undefined result: {\"$lookup\",[#{<<\"name\">> => <<\"value\">>},\"notset\"]}">>},
+        erlang_red_jsonata:execute(
+            "$lookup($$.payload, $$.key)",
+            #{
+                <<"payload">> => #{
+                    <<"name">> => <<"value">>
+                },
+                <<"key">> => "notset"
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, 2},
+        erlang_red_jsonata:execute(
+            "$lookup( $$.payload, $$.key)",
+            #{
+                <<"payload">> => #{
+                    1 => 2
+                },
+                <<"key">> => 1
+            }
+        )
+    ),
+    ?assertEqual(
+        {undefined,
+            <<"jsonata undefined result: {\"$lookup\",[\"it's a string\",1]}">>},
+        erlang_red_jsonata:execute(
+            "$lookup($$.payload, $$.key)",
+            #{
+                <<"payload">> => "it's a string",
+                <<"key">> => 1
+            }
+        )
+    ).
+
 flow_context_with_array_test() ->
     %% flow Contexts are defined but need a context provider for providing
     %% the data they return. This is the content provider but normal that
@@ -1967,7 +2033,7 @@ flow_context_with_array_test() ->
                     {<<"$flowContext">>, "only one argument allowed"}
                 ]);
             (flow, {one_arg, "ary"}) ->
-                [1,2,3,4];
+                [1, 2, 3, 4];
             (flow, {one_arg, Arg}) ->
                 {unbound_context_key, Arg};
             (global, {one_arg, Arg}) ->
@@ -1982,11 +2048,11 @@ flow_context_with_array_test() ->
             #{
                 '__context_provider' => CtP,
                 <<"parts">> => #{
-                                 <<"index">> => 0
-                                }
+                    <<"index">> => 0
+                }
             }
         )
-      ),
+    ),
     ?assertEqual(
         {ok, 4},
         erlang_red_jsonata:execute(
@@ -1994,11 +2060,11 @@ flow_context_with_array_test() ->
             #{
                 '__context_provider' => CtP,
                 <<"parts">> => #{
-                                 <<"index">> => 1
-                                }
+                    <<"index">> => 1
+                }
             }
         )
-      ),
+    ),
     ?assertEqual(
         {ok, 3},
         erlang_red_jsonata:execute(
@@ -2006,11 +2072,11 @@ flow_context_with_array_test() ->
             #{
                 '__context_provider' => CtP,
                 <<"parts">> => #{
-                                 <<"index">> => 2
-                                }
+                    <<"index">> => 2
+                }
             }
         )
-      ),
+    ),
     ?assertEqual(
         {ok, -3},
         erlang_red_jsonata:execute(
@@ -2018,8 +2084,8 @@ flow_context_with_array_test() ->
             #{
                 '__context_provider' => CtP,
                 <<"parts">> => #{
-                                 <<"index">> => 2
-                                }
+                    <<"index">> => 2
+                }
             }
         )
-      ).
+    ).
