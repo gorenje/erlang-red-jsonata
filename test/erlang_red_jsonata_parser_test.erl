@@ -689,6 +689,36 @@ foreach_parser_test_() ->
         lookup_function_stanza_with_flow_context_all_included,
         "$lookup({ \"name\": \"value\"}, \"name\")",
         "fun (Msg) -> jsonata_lookup(#{ <<\"name\">> => any_to_hashvalue(\"value\") }, \"name\") end."
+      },
+      {
+        and_with_flow_context,
+        "($$.owner = $flowContext(\"default_owner\")) and ($$.repo = $flowContext(\"default_repo\")) and ($$.branch = $flowContext(\"default_branch\"))",
+        "fun (Msg) -> (maps:get(<<\"owner\">>, Msg) == get_from_context(flow, Msg, \"default_owner\")) and (maps:get(<<\"repo\">>, Msg) == get_from_context(flow, Msg, \"default_repo\")) and (maps:get(<<\"branch\">>, Msg) == get_from_context(flow, Msg, \"default_branch\")) end."
+      },
+      {
+        and_with_booleans,
+        "true and false",
+        "fun (Msg) -> true and false end."
+      },
+      {
+        and_with_booleans_and_brackets,
+        "(true and false) or false",
+        "fun (Msg) -> (true and false) or false end."
+      },
+      {
+        and_with_booleans_and_brackets,
+        "(1 + 5) - 10",
+        "fun (Msg) -> (1 + 5) - 10 end."
+      },
+      {
+        and_with_booleans_and_brackets,
+        "1 + false - true + 12",
+        "fun (Msg) -> 1 + false - true + 12 end."
+      },
+      {
+        and_with_greater_than,
+        "false > true",
+        "fun (Msg) -> false > true end."
       }
      ],
 

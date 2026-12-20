@@ -60,6 +60,8 @@ msg   : {token, {msg_obj,       TokenLine}}.
 and   : {token, {op_and,        TokenLine}}.
 or    : {token, {op_or,         TokenLine}}.
 in    : {token, {op_in,         TokenLine}}.
+true  : {token, {bl_true,       TokenLine}}.
+false : {token, {bl_false,      TokenLine}}.
 \*\*  : {token, {op_descendant, TokenLine}}.
 
 \+    : {token, {'+',           TokenLine}}.

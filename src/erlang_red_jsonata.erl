@@ -74,6 +74,11 @@ execute(JSONata, Msg) ->
                         "jsonata undefined result: ~p", element(3, H)
                     )
                 )};
+        error:badarith:_Stacktrace ->
+            {error,
+                list_to_binary(
+                    io_lib:format("jsonata badarith in: ~p", [JSONata])
+                )};
         %% if any keys that are being accessed aren't defined, then don't
         %% raise an exception, rather an undefined error. This allows the caller
         %% to quietly ignore missing keys but also not defined result parameters.

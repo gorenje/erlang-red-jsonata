@@ -2004,6 +2004,44 @@ lookup_function_test() ->
                 <<"key">> => 1
             }
         )
+    ).
+
+boolean_expressions_test() ->
+    ?assertEqual(
+        {ok, false},
+        erlang_red_jsonata:execute("false and true", #{})
+    ),
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute("false or true", #{})
+    ),
+    ?assertEqual(
+        {ok, false},
+        erlang_red_jsonata:execute("(false or true) and false", #{})
+    ),
+    ?assertEqual(
+        {error, <<"jsonata badarith in: \"false + 1\"">>},
+        erlang_red_jsonata:execute("false + 1", #{})
+    ),
+    ?assertEqual(
+        {error, <<"jsonata badarith in: \"1 + false\"">>},
+        erlang_red_jsonata:execute("1 + false", #{})
+    ),
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute("true > false", #{})
+    ),
+    ?assertEqual(
+        {ok, false},
+        erlang_red_jsonata:execute("true < false", #{})
+    ),
+    ?assertEqual(
+        {ok, false},
+        erlang_red_jsonata:execute("false > true", #{})
+    ),
+    ?assertEqual(
+        {error, <<"jsonata badarith in: \"1 + false - true + 12\"">>},
+        erlang_red_jsonata:execute("1 + false - true + 12", #{})
     ),
     ?assertEqual(
         {undefined,
@@ -2086,6 +2124,65 @@ flow_context_with_array_test() ->
                 <<"parts">> => #{
                     <<"index">> => 2
                 }
+            }
+        )
+    ).
+
+flow_context_with_booleans_test() ->
+    %% flow Contexts are defined but need a context provider for providing
+    %% the data they return. This is the content provider but normal that
+    %% will come from Erlang-Red as a function that access its context
+    %% providers.
+    CtP =
+        fun
+            (flow, {one_arg, "default_owner"}) ->
+                <<"me">>;
+            (flow, {one_arg, "default_repo"}) ->
+                <<"erlang-red-jsonata">>;
+            (flow, {one_arg, "default_branch"}) ->
+                <<"main">>
+        end,
+    %%
+    %% Jsonata test stanzas
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute(
+            "($$.owner = $flowContext(\"default_owner\")) and " ++
+                "($$.repo = $flowContext(\"default_repo\")) and " ++
+                "($$.branch = $flowContext(\"default_branch\"))",
+            #{
+                '__context_provider' => CtP,
+                <<"owner">> => <<"me">>,
+                <<"repo">> => <<"erlang-red-jsonata">>,
+                <<"branch">> => <<"main">>
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute(
+            "($$.owner = $flowContext(\"default_owner\")) and " ++
+                "($$.repo = $flowContext(\"default_repo\")) or " ++
+                "($$.branch = $flowContext(\"default_branch\"))",
+            #{
+                '__context_provider' => CtP,
+                <<"owner">> => <<"me">>,
+                <<"repo">> => <<"erlang-red-jsonata">>,
+                <<"branch">> => <<"doesnotmatch">>
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, true},
+        erlang_red_jsonata:execute(
+            "($$.owner = $flowContext(\"default_owner\")) or " ++
+                "($$.repo = $flowContext(\"default_repo\")) or " ++
+                "($$.branch = $flowContext(\"default_branch\"))",
+            #{
+                '__context_provider' => CtP,
+                <<"owner">> => <<"doesnotmatch">>,
+                <<"repo">> => <<"erlang-red-jsonata">>,
+                <<"branch">> => <<"doesnotmatch">>
             }
         )
     ).

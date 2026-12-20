@@ -60,6 +60,8 @@ Terminals
   ']'
   '{'
   '}'
+  bl_true
+  bl_false
   lt
   lt_eq
   eq_eq
@@ -76,6 +78,8 @@ Terminals
   int
   msg_obj
   name
+  op_and
+  op_or
   regexp
   sqstring
   string
@@ -203,6 +207,8 @@ expr -> function_call dot_names : to_map_get('$2', '$1').
 expr -> funct_call_with_array : '$1'.
 expr -> funct_call_with_array dot_names : to_map_get('$2', '$1').
 expr -> regexp : '$1'.
+expr -> bl_false : '$1'.
+expr -> bl_true : '$1'.
 
 
 %% num are used in arithmetic expressions, these are explicitly not the
@@ -213,6 +219,8 @@ num -> int : '$1'.
 num -> float : '$1'.
 num -> num_function_call : '$1'.
 num -> string : '$1'.
+num -> bl_false : '$1'.
+num -> bl_true : '$1'.
 num -> arith_expr : '$1'.
 
 arith_operators -> '+' : '$1'.
@@ -229,6 +237,8 @@ arith_operators -> eq : replace_op('$1', '==').
 arith_operators -> eq_eq : replace_op('$1', '==').
 arith_operators -> gt_eq : replace_op('$1', '>=').
 arith_operators -> lt_eq : replace_op('$1', '=<').
+arith_operators -> op_and : replace_op('$1', 'and').
+arith_operators -> op_or : replace_op('$1', 'or').
 
 %% arithmetic expressions
 arith_expr -> num arith_operators num : {op, '$2', '$1', '$3' }.
@@ -439,6 +449,10 @@ convert_string_concat([{name,_LineNo, V}|T]) ->
     convert_string_concat(T, io_lib:format("any_to_list(~s)", [V]));
 convert_string_concat([{string, _LineNo, V}|T]) ->
     convert_string_concat(T,io_lib:format("~s",[V]));
+convert_string_concat([{bl_false,_}|T]) ->
+    convert_string_concat(T, "false");
+convert_string_concat([{bl_true,_}|T]) ->
+    convert_string_concat(T, "true");
 convert_string_concat([V|T]) ->
     convert_string_concat(T,io_lib:format("any_to_list(~s)",[V])).
 %% Step 3: empty list of expressions, we're done return the accumulator.
@@ -471,6 +485,10 @@ args_to_string([{name, _LineNaume, String}|T]) ->
     args_to_string(T, io_lib:format("~s", [String]));
 args_to_string([{string, _LineNaume, String}|T]) ->
     args_to_string(T, io_lib:format("~s", [String]));
+args_to_string([{bl_false, _LineNaume}|T]) ->
+    args_to_string(T, "false");
+args_to_string([{bl_true, _LineNaume}|T]) ->
+    args_to_string(T, "true");
 args_to_string([H|T]) ->
     args_to_string(T, io_lib:format("~s", [H])).
 
@@ -723,6 +741,10 @@ replace_single_quotes({sqstring, LineNo, Value}) ->
 %%
 wrap_with_func([]) ->
     list_to_binary(io_lib:format("fun (Msg) -> Msg end.",[]));
+wrap_with_func([{bl_false,_}|T])  ->
+    wrap_with_func(T, "false");
+wrap_with_func([{bl_true,_}|T])  ->
+    wrap_with_func(T, "true");
 wrap_with_func([V|T]) when is_list(V) ->
     wrap_with_func(T, io_lib:format("~s", [V]));
 wrap_with_func([V|T]) ->
