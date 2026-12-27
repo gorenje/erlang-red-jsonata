@@ -1004,9 +1004,9 @@ string_concat_test() ->
                 ]);
             (flow, {one_arg, "ary"}) ->
                 [1, 2, 3, 4];
-            (flow, {one_arg, Arg}) ->
+            (flow, {one_arg, _Arg}) ->
                 "";
-            (global, {one_arg, Arg}) ->
+            (global, {one_arg, _Arg}) ->
                 ""
         end,
 
@@ -1023,14 +1023,15 @@ string_concat_test() ->
             "$$.payload & \"ddd\"",
             #{<<"payload">> => #{<<"d">> => <<"d">>}}
         )
-      ),
+    ),
     ?assertEqual(
-        {ok, "cd / && echo \"commit,author,author_email,date,epoch,message\" ; git log --pretty=format:%H,COMM%anCOMM,COMM%aeCOMM,COMM%aDCOMM,%at,COMM%sCOMM refs/heads/"},
+        {ok,
+            "cd / && echo \"commit,author,author_email,date,epoch,message\" ; git log --pretty=format:%H,COMM%anCOMM,COMM%aeCOMM,COMM%aDCOMM,%at,COMM%sCOMM refs/heads/"},
         erlang_red_jsonata:execute(
             "\"cd \" & $flowContext(\"gitbasedir\") & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,COMM%anCOMM,COMM%aeCOMM,COMM%aDCOMM,%at,COMM%sCOMM refs/heads/\" & $$.branch",
             #{
                 '__context_provider' => CtP
-             }
+            }
         )
     ),
     ?assertEqual(
@@ -1039,9 +1040,7 @@ string_concat_test() ->
             "\"hello\" & \" \" & $$.payload",
             #{}
         )
-    )
-    .
-
+    ).
 
 %% erlfmt:ignore strings are mismanaged by erlfmt
 map_test() ->
