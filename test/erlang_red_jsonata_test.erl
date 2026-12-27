@@ -2186,3 +2186,50 @@ flow_context_with_booleans_test() ->
             }
         )
     ).
+
+upper_and_lower_case_test() ->
+    ?assertEqual(
+        {ok, <<"dddd">>},
+        erlang_red_jsonata:execute(
+            "$lowercase($$.payload)",
+            #{
+                <<"payload">> => <<"DDDD">>
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, <<"DEDEDEDE">>},
+        erlang_red_jsonata:execute(
+            "$uppercase($$.payload)",
+            #{
+                <<"payload">> => <<"DeDeDeDe">>
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, <<"dededede">>},
+        erlang_red_jsonata:execute(
+            "$lowercase($$.payload)",
+            #{
+                <<"payload">> => <<"DeDeDeDe">>
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, "dededede"},
+        erlang_red_jsonata:execute(
+            "$lowercase($$.payload)",
+            #{
+                <<"payload">> => "DeDeDeDe"
+            }
+        )
+    ),
+    ?assertEqual(
+        {ok, "DEDEDEDE"},
+        erlang_red_jsonata:execute(
+            "$uppercase($$.payload)",
+            #{
+                <<"payload">> => "DeDeDeDe"
+            }
+        )
+    ).

@@ -53,6 +53,7 @@ At the time of writing, this library supports a minimum set of functionality of 
 | $keys | Supported |
 | $length | Supported |
 | $lookup | Supported |
+| $lowercase | Supported |
 | $map | Supported |
 | $match | Supported |
 | $millis | Supported - including the requirement that multiple calls produce the same value |
@@ -67,6 +68,7 @@ At the time of writing, this library supports a minimum set of functionality of 
 | $sum | Supported |
 | $trim | Supported |
 | $type | Supported |
+| $uppercase | Supported |
 | --- | --- |
 | $erl | (Erlang-RED only) Erlang operator for evaluating Erlang stanzas. Good for tuples and improper lists and atoms. |
 | $pauseMillis | (Erlang-RED only) Pause this many milli seconds |

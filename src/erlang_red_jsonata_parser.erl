@@ -339,6 +339,13 @@ convert_funct({funct,_LineNo,FunctName}, Expr) ->
         base64encode ->
             list_to_binary(io_lib:format("base64:encode(~s)",
                                          [args_to_string(Expr)]));
+        uppercase ->
+            list_to_binary(io_lib:format("string:uppercase(~s)",
+                                         [args_to_string(Expr)]));
+        lowercase ->
+            list_to_binary(io_lib:format("string:lowercase(~s)",
+                                         [args_to_string(Expr)]));
+
         map ->
             %% lists:reverse(...) here because the argumenst to $map(...)
             %% and lists:map(...) are exactly the opposite: (Fun, List) versus
@@ -684,7 +691,7 @@ yecctoken2string1(Other) ->
 
 
 
--file("/code/src/erlang_red_jsonata_parser.erl", 687).
+-file("/code/src/erlang_red_jsonata_parser.erl", 694).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
 -compile({nowarn_unused_function,  yeccpars2/7}).
@@ -5606,4 +5613,4 @@ yeccpars2_178_(__Stack0) ->
   end | __Stack].
 
 
--file("/code/src/erlang_red_jsonata_parser.yrl", 761).
+-file("/code/src/erlang_red_jsonata_parser.yrl", 768).

@@ -604,6 +604,13 @@ convert_funct({funct,_LineNo,FunctName}, Expr) ->
         base64encode ->
             list_to_binary(io_lib:format("base64:encode(~s)",
                                          [args_to_string(Expr)]));
+        uppercase ->
+            list_to_binary(io_lib:format("string:uppercase(~s)",
+                                         [args_to_string(Expr)]));
+        lowercase ->
+            list_to_binary(io_lib:format("string:lowercase(~s)",
+                                         [args_to_string(Expr)]));
+
         map ->
             %% lists:reverse(...) here because the argumenst to $map(...)
             %% and lists:map(...) are exactly the opposite: (Fun, List) versus

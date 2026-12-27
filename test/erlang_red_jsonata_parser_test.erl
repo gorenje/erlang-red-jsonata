@@ -719,6 +719,16 @@ foreach_parser_test_() ->
         and_with_greater_than,
         "false > true",
         "fun (Msg) -> false > true end."
+      },
+      {
+        lowercase_operator,
+        "$lowercase($$.payload)",
+        "fun (Msg) -> string:lowercase(maps:get(<<\"payload\">>, Msg)) end."
+      },
+      {
+        uppercase_operator,
+        "$uppercase($$.payload)",
+        "fun (Msg) -> string:uppercase(maps:get(<<\"payload\">>, Msg)) end."
       }
      ],
 
