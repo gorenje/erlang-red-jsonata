@@ -500,7 +500,7 @@ handle_local_function(
     jsonata_lookup,
     [_Map, _Key] = Args
 ) ->
-    %% if something isn't a map, it's no defined. This will tell the caller
+    %% if something isn't a map, it's undefined. This will tell the caller
     %% to remove the property that was meant to be set.
     erlang:error(undefined, [{"$lookup", Args}]);
 %%
