@@ -25,10 +25,12 @@ foreach_parser_test_() ->
        "{ \"msg\": \" not allowed \" & $$.v & \" but \",
                                         \"status\" : \"error\" }",
        "fun (Msg) ->
-            #{ <<\"msg\">> => any_to_hashvalue(\" not allowed \" ++
-                       any_to_list(maps:get(<<\"v\">>, Msg)) ++
-                     \" but \"), <<\"status\">> => any_to_hashvalue(\"error\") }
-        end."
+                #{ <<\"msg\">> => any_to_hashvalue(\" not allowed \" ++
+                    try
+                         any_to_list(maps:get(<<\"v\">>, Msg))
+                    catch _:_:_ -> \"\" end ++
+                 \" but \"), <<\"status\">> => any_to_hashvalue(\"error\") }
+         end."
       },
       {
        attribute_access_after_function_call,
@@ -52,7 +54,8 @@ foreach_parser_test_() ->
        parse_slash_dot_slash_regexp_for_replace,
        "$replace($$.payload, /./, \"_\")",
        "fun (Msg) ->
-               re:replace(maps:get(<<\"payload\">>, Msg), \".\", \"_\", [dotall,dollar_endonly,caseless,global,{return,binary}])
+               re:replace(maps:get(<<\"payload\">>, Msg), \".\", \"_\",
+                   [dotall,dollar_endonly,caseless,global,{return,binary}])
         end."
       },
       {
@@ -162,9 +165,11 @@ foreach_parser_test_() ->
        to_string_with_ampersand,
        "$toString($$.file.name & \"ddddd\")",
        "fun (Msg) ->
-             jsonata_to_string(any_to_list(maps:get(<<\"name\">>,
-                      maps:get(<<\"file\">>, Msg))) ++ \"ddddd\")
-        end."
+                 jsonata_to_string(try
+                       any_to_list(maps:get(<<\"name\">>,
+                          maps:get(<<\"file\">>, Msg)))
+                       catch _:_:_ -> \"\" end ++ \"ddddd\")
+         end."
       },
       {
        funct_replace_with_four_args,
@@ -188,7 +193,8 @@ foreach_parser_test_() ->
        remainder_neg_modulo_operator_array,
        "$$.toplookup[-$$.counter % 4]",
        "fun (Msg) ->
-            lists:nth(maps:get(<<\"counter\">>, Msg) rem 4, lists:reverse(maps:get(<<\"toplookup\">>, Msg)))
+            lists:nth(maps:get(<<\"counter\">>, Msg) rem 4,
+                       lists:reverse(maps:get(<<\"toplookup\">>, Msg)))
         end."
       },
       {
@@ -315,17 +321,17 @@ foreach_parser_test_() ->
       {
        string_concatenation,
        "\"one\" & \"two\" & $$.payload",
-       "fun (Msg) ->
-          \"one\" ++ \"two\" ++ any_to_list(maps:get(<<\"payload\">>, Msg))
-        end."
+       "fun (Msg) -> \"one\" ++ \"two\" ++ try any_to_list(maps:get(<<\"payload\">>, Msg)) catch _:_:_ -> \"\" end end."
       },
       {
        string_concatenation_as_key_value_in_map,
        "/* comment to be ignored */ { \"key\" : \"fubar \" & $$.payload }
           /* ignore this comment too */",
        "fun (Msg) ->
-            #{ <<\"key\">> => any_to_hashvalue(\"fubar \" ++
-                           any_to_list(maps:get(<<\"payload\">>, Msg))) }
+               #{ <<\"key\">> => any_to_hashvalue(\"fubar \" ++
+                  try
+                         any_to_list(maps:get(<<\"payload\">>, Msg))
+                   catch _:_:_ -> \"\" end) }
         end."
       },
       {
@@ -464,7 +470,8 @@ foreach_parser_test_() ->
         function_map_of_objects,
         "$map($$.payload, function($r) { $r.attr })",
         "fun (Msg) ->
-            lists:map(fun(V) -> maps:get(<<\"attr\">>, V) end, maps:get(<<\"payload\">>, Msg))
+            lists:map(fun(V) -> maps:get(<<\"attr\">>, V) end,
+                                        maps:get(<<\"payload\">>, Msg))
          end."
       },
       {
@@ -556,7 +563,9 @@ foreach_parser_test_() ->
         concat_hash_with_string,
         "$$.payload & \"ddd\"",
         "fun (Msg) ->
-              any_to_list(maps:get(<<\"payload\">>, Msg)) ++ \"ddd\"
+                try
+                    any_to_list(maps:get(<<\"payload\">>, Msg))
+                 catch _:_:_ -> \"\" end ++ \"ddd\"
          end."
       },
       {
@@ -594,15 +603,18 @@ foreach_parser_test_() ->
         hash_with_string_concat,
         "{\"Key\": msg.para & \"/string/path\" & msg.branch }",
         "fun (Msg) ->
-                #{ <<\"Key\">> =>
-               any_to_hashvalue(any_to_list(maps:get(<<\"para\">>, Msg)) ++
-              \"/string/path\" ++ any_to_list(maps:get(<<\"branch\">>, Msg))) }
+                 #{ <<\"Key\">> => any_to_hashvalue(try
+                       any_to_list(maps:get(<<\"para\">>, Msg))
+                 catch _:_:_ -> \"\" end ++
+                \"/string/path\" ++ try
+                              any_to_list(maps:get(<<\"branch\">>, Msg))
+                     catch _:_:_ -> \"\" end) }
          end."
       },
       {
         escapes_in_string_concat,
           "\"cd \" & $flowContext(\"gitbasedir\") & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" & $$.branch ",
-          "fun (Msg) -> \"cd \" ++ any_to_list(get_from_context(flow, Msg, \"gitbasedir\")) ++ \"/\" ++ any_to_list(maps:get(<<\"repo\">>, Msg)) ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ any_to_list(maps:get(<<\"branch\">>, Msg)) end."
+          "fun (Msg) -> \"cd \" ++ any_to_list(get_from_context(flow, Msg, \"gitbasedir\")) ++ \"/\" ++ try any_to_list(maps:get(<<\"repo\">>, Msg)) catch _:_:_ -> \"\" end ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ try any_to_list(maps:get(<<\"branch\">>, Msg)) catch _:_:_ -> \"\" end end."
       },
       {
         flow_context_handler,
@@ -667,7 +679,11 @@ foreach_parser_test_() ->
       {
         context_as_array_negative_indexed_and_negative_value,
         "-$flowContext(\"ary\")[-$$.parts.index]",
-        "fun (Msg) -> -lists:nth(maps:get(<<\"index\">>, maps:get(<<\"parts\">>, Msg)), lists:reverse(get_from_context(flow, Msg, \"ary\"))) end."
+        "fun (Msg) ->
+                    -lists:nth(maps:get(<<\"index\">>,
+                         maps:get(<<\"parts\">>, Msg)),
+                     lists:reverse(get_from_context(flow, Msg, \"ary\")))
+         end."
       },
       {
         negative_flow_context,
@@ -683,17 +699,29 @@ foreach_parser_test_() ->
         lookup_function_stanza_with_flow_context,
         "$lookup($flowContext(\"email_lookup\"), "++
                  "$flowContext(\"default_owner\") )",
-        "fun (Msg) -> jsonata_lookup(get_from_context(flow, Msg, \"email_lookup\"), get_from_context(flow, Msg, \"default_owner\")) end."
+        "fun (Msg) ->
+                 jsonata_lookup(get_from_context(flow, Msg, \"email_lookup\"),
+                         get_from_context(flow, Msg, \"default_owner\"))
+         end."
       },
       {
         lookup_function_stanza_with_flow_context_all_included,
         "$lookup({ \"name\": \"value\"}, \"name\")",
-        "fun (Msg) -> jsonata_lookup(#{ <<\"name\">> => any_to_hashvalue(\"value\") }, \"name\") end."
+        "fun (Msg) ->
+                  jsonata_lookup(#{ <<\"name\">> =>
+                       any_to_hashvalue(\"value\") }, \"name\")
+         end."
       },
       {
         and_with_flow_context,
         "($$.owner = $flowContext(\"default_owner\")) and ($$.repo = $flowContext(\"default_repo\")) and ($$.branch = $flowContext(\"default_branch\"))",
-        "fun (Msg) -> (maps:get(<<\"owner\">>, Msg) == get_from_context(flow, Msg, \"default_owner\")) and (maps:get(<<\"repo\">>, Msg) == get_from_context(flow, Msg, \"default_repo\")) and (maps:get(<<\"branch\">>, Msg) == get_from_context(flow, Msg, \"default_branch\")) end."
+        "fun (Msg) ->
+                     (maps:get(<<\"owner\">>, Msg) == get_from_context(flow,
+                              Msg, \"default_owner\")) and (maps:get(<<\"repo\">>, Msg) ==
+                   get_from_context(flow, Msg, \"default_repo\")) and
+                          (maps:get(<<\"branch\">>, Msg) ==
+                       get_from_context(flow, Msg, \"default_branch\"))
+         end."
       },
       {
         and_with_booleans,
@@ -729,6 +757,15 @@ foreach_parser_test_() ->
         uppercase_operator,
         "$uppercase($$.payload)",
         "fun (Msg) -> string:uppercase(maps:get(<<\"payload\">>, Msg)) end."
+      },
+      {
+        concat_operator,
+        "\"asdasd\" & $$.payload",
+        "fun (Msg) ->
+                    \"asdasd\" ++ try
+                    any_to_list(maps:get(<<\"payload\">>, Msg))
+                catch _:_:_ -> \"\" end
+         end."
       }
      ],
 

@@ -992,6 +992,24 @@ string_concat_test() ->
     Msg = #{
         <<"payload">> => "world"
     },
+    CtP =
+        fun
+            (global, {two_args, _Name, _CtxName}) ->
+                erlang:error(jsonata_unsupported, [
+                    {<<"$globalContext">>, "only one argument allowed"}
+                ]);
+            (flow, {two_args, _Name, _CtxName}) ->
+                erlang:error(jsonata_unsupported, [
+                    {<<"$flowContext">>, "only one argument allowed"}
+                ]);
+            (flow, {one_arg, "ary"}) ->
+                [1, 2, 3, 4];
+            (flow, {one_arg, Arg}) ->
+                "";
+            (global, {one_arg, Arg}) ->
+                ""
+        end,
+
     ?assertEqual(
         {ok, "hello world"},
         erlang_red_jsonata:execute(
@@ -1005,7 +1023,25 @@ string_concat_test() ->
             "$$.payload & \"ddd\"",
             #{<<"payload">> => #{<<"d">> => <<"d">>}}
         )
-    ).
+      ),
+    ?assertEqual(
+        {ok, "cd / && echo \"commit,author,author_email,date,epoch,message\" ; git log --pretty=format:%H,COMM%anCOMM,COMM%aeCOMM,COMM%aDCOMM,%at,COMM%sCOMM refs/heads/"},
+        erlang_red_jsonata:execute(
+            "\"cd \" & $flowContext(\"gitbasedir\") & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,COMM%anCOMM,COMM%aeCOMM,COMM%aDCOMM,%at,COMM%sCOMM refs/heads/\" & $$.branch",
+            #{
+                '__context_provider' => CtP
+             }
+        )
+    ),
+    ?assertEqual(
+        {ok, "hello "},
+        erlang_red_jsonata:execute(
+            "\"hello\" & \" \" & $$.payload",
+            #{}
+        )
+    )
+    .
+
 
 %% erlfmt:ignore strings are mismanaged by erlfmt
 map_test() ->
