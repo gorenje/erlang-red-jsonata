@@ -1947,8 +1947,7 @@ flow_context_test() ->
         )
     ),
     ?assertEqual(
-        {unsupported,
-            <<"jsonata unsupported function: \"$globalContext\" - \"only one argument allowed\"">>},
+       {ok, "hello  workd"},
         erlang_red_jsonata:execute(
             "\"hello \" & $globalContext('fubar','contextsoutce') & \" workd\"",
             #{
@@ -1975,13 +1974,20 @@ flow_context_test() ->
         )
     ),
     ?assertEqual(
-        {unsupported,
-            <<"jsonata unsupported function: \"$flowContext\" - \"context provider not defined\"">>},
+        {ok, "hello  workd"},
         erlang_red_jsonata:execute(
             "\"hello \" & $flowContext('banabab') & \" workd\"",
             #{}
         )
-    ).
+      ),
+    ?assertEqual(
+        {unsupported, <<"jsonata unsupported function: \"$flowContext\" - \"context provider not defined\"">>},
+        erlang_red_jsonata:execute(
+            "$flowContext('banabab')",
+            #{}
+        )
+      ).
+
 
 lookup_function_test() ->
     ?assertEqual(
@@ -2038,6 +2044,18 @@ lookup_function_test() ->
                 },
                 <<"key">> => 1
             }
+        )
+    ),
+    ?assertEqual(
+        {ok, #{
+            <<"msg">> => <<"Flow or flow revision not found ()">>,
+            <<"status">> => <<"failed">>
+        }},
+        erlang_red_jsonata:execute(
+            "{ \"status\": \"failed\",  " ++
+                "\"msg\": \"Flow or flow revision not found " ++
+                "(\" & $lookup($$.req.query, \"v\") & \")\"	}",
+            #{}
         )
     ).
 
@@ -2265,6 +2283,16 @@ upper_and_lower_case_test() ->
             "$uppercase($$.payload)",
             #{
                 <<"payload">> => "DeDeDeDe"
+            }
+        )
+    ).
+
+testing_the_return_empty_on_missing_key_test() ->
+    ?assertEqual(
+        {ok, <<"0_">>},
+        erlang_red_jsonata:execute(
+            "$toString(0  & \"_\" & $replace($$.file.name, /[abcd ]/, \"_\"))",
+            #{
             }
         )
     ).

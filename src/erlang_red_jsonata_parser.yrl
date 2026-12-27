@@ -455,12 +455,13 @@ convert_string_concat([{bl_true,_}|T]) ->
     convert_string_concat(T, "true");
 convert_string_concat([V|T]) ->
     %% Hack. See below why this is not good but necessary.
+    io:format("-1-> ~s~n",[V]),
     case
-        string:prefix(V, "maps:get")
+        return_empty_on_missing_key(V)
     of
-        nomatch ->
+        false ->
             convert_string_concat(T, io_lib:format("any_to_list(~s)", [V]));
-        _ ->
+        true ->
             convert_string_concat(
               T,
               io_lib:format("try any_to_list(~s) catch _:_:_ -> \"\" end",[V])
@@ -481,6 +482,7 @@ convert_string_concat([{float,_LineNo, V}|T], Acc) ->
 convert_string_concat([{string,_LineNo, V}|T], Acc) ->
     convert_string_concat(T, io_lib:format("~s ++ ~s", [Acc, V]));
 convert_string_concat([V|T], Acc) ->
+    io:format("-2-> ~s~n",[V]),
     %% This and above are basically bad hacks to solve a stupid problem.
     %% JSONata will delete keys in Maps if values don't exist but will use
     %% empty strings if keys don't exist when doing string concatenations.
@@ -492,14 +494,14 @@ convert_string_concat([V|T], Acc) ->
     %% same. In Erlang it's not that simple ... Thus this horrible hack
     %% exists to make string concatenation function correctly.
     case
-        string:prefix(V, "maps:get")
+        return_empty_on_missing_key(V)
     of
-        nomatch ->
+        false ->
             convert_string_concat(
               T,
               io_lib:format("~s ++ any_to_list(~s)", [Acc, V])
              );
-        _ ->
+        true ->
             convert_string_concat(
               T,
               io_lib:format(
@@ -508,6 +510,19 @@ convert_string_concat([V|T], Acc) ->
                )
             )
     end.
+
+%%
+%%
+return_empty_on_missing_key(V) when is_list(V) ->
+    return_empty_on_missing_key(list_to_binary(V));
+return_empty_on_missing_key(V)
+  when is_binary(V), binary_part(V, 0, 8) =:= <<"maps:get">> ;
+       is_binary(V), binary_part(V, 0, 14) =:= <<"jsonata_lookup">>;
+       is_binary(V), binary_part(V, 0, 16) =:= <<"get_from_context">>
+       ->
+    true;
+return_empty_on_missing_key(_) ->
+    true.
 
 %%
 %%

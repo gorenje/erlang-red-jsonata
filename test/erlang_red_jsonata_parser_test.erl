@@ -284,12 +284,8 @@ foreach_parser_test_() ->
        to_string_with_two_ampersands,
        "$toString($millis() & \"_\" & $replace($$.file.name, /[abcd ]/, \"_\"))",
        "fun (Msg) ->
-              EREDMillis = erlang:system_time(millisecond),
-              jsonata_to_string(any_to_list(jsonata_millis(EREDMillis)) ++
-              \"_\" ++ any_to_list(re:replace(maps:get(<<\"name\">>,
-                             maps:get(<<\"file\">>, Msg)),
-                             \"[abcd ]\", \"_\",
-                       [dotall,dollar_endonly,caseless,global,{return,binary}])))
+               EREDMillis = erlang:system_time(millisecond),
+                        jsonata_to_string(try any_to_list(jsonata_millis(EREDMillis)) catch _:_:_ -> \"\" end ++ \"_\" ++ try any_to_list(re:replace(maps:get(<<\"name\">>, maps:get(<<\"file\">>, Msg)), \"[abcd ]\", \"_\", [dotall,dollar_endonly,caseless,global,{return,binary}])) catch _:_:_ -> \"\" end)
         end."
       },
 
@@ -614,16 +610,12 @@ foreach_parser_test_() ->
       {
         escapes_in_string_concat,
           "\"cd \" & $flowContext(\"gitbasedir\") & \"/\" & $$.repo & \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" & $$.branch ",
-          "fun (Msg) -> \"cd \" ++ any_to_list(get_from_context(flow, Msg, \"gitbasedir\")) ++ \"/\" ++ try any_to_list(maps:get(<<\"repo\">>, Msg)) catch _:_:_ -> \"\" end ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ try any_to_list(maps:get(<<\"branch\">>, Msg)) catch _:_:_ -> \"\" end end."
+          "fun (Msg) -> \"cd \" ++ try any_to_list(get_from_context(flow, Msg, \"gitbasedir\")) catch _:_:_ -> \"\" end ++ \"/\" ++ try any_to_list(maps:get(<<\"repo\">>, Msg)) catch _:_:_ -> \"\" end ++ \" && echo \\\"commit,author,author_email,date,epoch,message\\\" ; git log --pretty=format:%H,\\\\\\\"%an\\\\\\\",\\\\\\\"%ae\\\\\\\",\\\\\\\"%aD\\\\\\\",%at,\\\\\\\"%s\\\\\\\" refs/heads/\" ++ try any_to_list(maps:get(<<\"branch\">>, Msg)) catch _:_:_ -> \"\" end end."
       },
       {
-        flow_context_handler,
+        flow_context_handler_as_string_concat,
         "\"hello \" & $flowContext('name') & \" workd\"",
-        "fun (Msg) ->
-              \"hello \" ++
-                any_to_list(get_from_context(flow, Msg, \"name\")) ++
-               \" workd\"
-         end."
+        "fun (Msg) -> \"hello \" ++ try any_to_list(get_from_context(flow, Msg, \"name\")) catch _:_:_ -> \"\" end ++ \" workd\" end."
       },
       {
         flow_context_handler,
@@ -696,23 +688,6 @@ foreach_parser_test_() ->
         "fun (Msg) -> 1 end."
       },
       {
-        lookup_function_stanza_with_flow_context,
-        "$lookup($flowContext(\"email_lookup\"), "++
-                 "$flowContext(\"default_owner\") )",
-        "fun (Msg) ->
-                 jsonata_lookup(get_from_context(flow, Msg, \"email_lookup\"),
-                         get_from_context(flow, Msg, \"default_owner\"))
-         end."
-      },
-      {
-        lookup_function_stanza_with_flow_context_all_included,
-        "$lookup({ \"name\": \"value\"}, \"name\")",
-        "fun (Msg) ->
-                  jsonata_lookup(#{ <<\"name\">> =>
-                       any_to_hashvalue(\"value\") }, \"name\")
-         end."
-      },
-      {
         and_with_flow_context,
         "($$.owner = $flowContext(\"default_owner\")) and ($$.repo = $flowContext(\"default_repo\")) and ($$.branch = $flowContext(\"default_branch\"))",
         "fun (Msg) ->
@@ -766,6 +741,36 @@ foreach_parser_test_() ->
                     any_to_list(maps:get(<<\"payload\">>, Msg))
                 catch _:_:_ -> \"\" end
          end."
+      },
+      {
+        lookup_function_stanza_with_flow_context,
+        "$lookup($flowContext(\"email_lookup\"), "++
+                 "$flowContext(\"default_owner\") )",
+        "fun (Msg) ->
+                 jsonata_lookup(get_from_context(flow, Msg, \"email_lookup\"),
+                         get_from_context(flow, Msg, \"default_owner\"))
+         end."
+      },
+      {
+        lookup_function_stanza_with_flow_context_all_included,
+        "$lookup({ \"name\": \"value\"}, \"name\")",
+        "fun (Msg) ->
+                  jsonata_lookup(#{ <<\"name\">> =>
+                       any_to_hashvalue(\"value\") }, \"name\")
+         end."
+      },
+      {
+        lookup_function_as_string_concat_in_hash,
+        "{ \"status\": \"failed\",  " ++
+           "\"msg\": \"Flow or flow revision not found " ++
+           "(\" & $lookup($$.req.query, \"v\") & \")\"	}",
+        "fun (Msg) ->
+                 #{ <<\"status\">> => any_to_hashvalue(\"failed\"),
+             <<\"msg\">> =>
+                  any_to_hashvalue(\"Flow or flow revision not found (\" ++
+                     try any_to_list(jsonata_lookup(maps:get(<<\"query\">>,
+                      maps:get(<<\"req\">>, Msg)), \"v\"))
+                        catch _:_:_ -> \"\" end ++ \")\") } end."
       }
      ],
 
