@@ -698,6 +698,9 @@ convert_funct({funct,_LineNo,FunctName}, Expr) ->
         lookup ->
             list_to_binary(io_lib:format("jsonata_lookup(~s)",
                                          [args_to_string(Expr)]));
+        number ->
+            list_to_binary(io_lib:format("jsonata_number(~s)",
+                                         [args_to_string(Expr)]));
         privdir ->
             StringArgTuple =
                 case Expr of

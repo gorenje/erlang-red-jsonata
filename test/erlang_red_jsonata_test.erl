@@ -2296,3 +2296,103 @@ testing_the_return_empty_on_missing_key_test() ->
             }
         )
     ).
+
+number_function_test() ->
+    ?assertEqual(
+        {ok, 23},
+        erlang_red_jsonata:execute(
+            "$number(23)",
+            #{
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok, 23},
+        erlang_red_jsonata:execute(
+            "$number(\"23\")",
+            #{
+            }
+        )
+      ),
+    ?assertEqual(
+        {exception,<<"Invalid JSONata expression: Unable to cast value to a number: \"asasas23\"">>},
+        erlang_red_jsonata:execute(
+            "$number(\"asasas23\")",
+            #{
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok, 23},
+        erlang_red_jsonata:execute(
+            "$number($$.payload)",
+            #{
+              <<"payload">> => <<"23">>
+            }
+        )
+      ),
+    %% this is not allowed by the original JSONata $number function, it fails
+    %% with anything containing a string neither front nor back.
+    ?assertEqual(
+        {ok, 23},
+        erlang_red_jsonata:execute(
+            "$number($$.payload)",
+            #{
+              <<"payload">> => <<"23asdsadas">>
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok,23421.0},
+        erlang_red_jsonata:execute(
+            "$number($$.payload)",
+            #{
+              <<"payload">> => <<"23.421e3asdsadas">>
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok,23421.0},
+        erlang_red_jsonata:execute(
+            "$number($$.payload)",
+            #{
+              <<"payload">> => 23421.0
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok,23421},
+        erlang_red_jsonata:execute(
+            "$number($$.payload)",
+            #{
+              <<"payload">> => 23421
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok,23421},
+        erlang_red_jsonata:execute(
+            "$number($$.payload)",
+            #{
+              <<"payload">> => "23421"
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok,123421},
+        erlang_red_jsonata:execute(
+            "$number(\"1\" & $$.payload)",
+            #{
+              <<"payload">> => "23421"
+            }
+        )
+      ),
+    ?assertEqual(
+        {ok,12342132.12},
+        erlang_red_jsonata:execute(
+            "$number(\"1\" & $$.payload & \"32.12\")",
+            #{
+              <<"payload">> => "23421"
+            }
+        )
+      ).

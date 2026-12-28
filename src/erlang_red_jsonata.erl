@@ -74,6 +74,9 @@ execute(JSONata, Msg) ->
                         "jsonata undefined result: ~p", element(3, H)
                     )
                 )};
+        error:num_not_num:Stacktrace ->
+            [H | _] = Stacktrace,
+            {exception, list_to_binary(element(3, H))};
         error:badarith:_Stacktrace ->
             {error,
                 list_to_binary(
@@ -503,6 +506,36 @@ handle_local_function(
     %% if something isn't a map, it's undefined. This will tell the caller
     %% to remove the property that was meant to be set.
     erlang:error(undefined, [{"$lookup", Args}]);
+%% ----> $number(...)
+handle_local_function(
+    jsonata_number,
+    [Arg]
+) when is_number(Arg); is_integer(Arg); is_float(Arg) ->
+    Arg;
+handle_local_function(
+    jsonata_number,
+    [Arg]
+) when is_binary(Arg) ->
+    handle_local_function(jsonata_number, [binary_to_list(Arg)]);
+handle_local_function(
+    jsonata_number,
+    [Arg]
+) when is_list(Arg) ->
+    case string:to_float(Arg) of
+        {error, _A} ->
+            case string:to_integer(Arg) of
+                {error, _D} ->
+                    ErrMsg = io_lib:format("Invalid JSONata expression: "++
+                                               "Unable to cast value to "++
+                                               "a number: \"~s\"",[Arg]),
+                    erlang:error(num_not_num, ErrMsg);
+                {V,_} ->
+                    V
+            end;
+        {FloatV, _} ->
+            FloatV
+    end;
+
 %%
 %% -------> fall through to unsupported
 handle_local_function(FunctionName, Args) ->

@@ -771,6 +771,11 @@ foreach_parser_test_() ->
                      try any_to_list(jsonata_lookup(maps:get(<<\"query\">>,
                       maps:get(<<\"req\">>, Msg)), \"v\"))
                         catch _:_:_ -> \"\" end ++ \")\") } end."
+      },
+      {
+        number_with_string,
+        "$number(\"23\")",
+        "fun (Msg) -> jsonata_number(\"23\") end."
       }
      ],
 
